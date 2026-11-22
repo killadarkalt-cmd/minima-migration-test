@@ -24,6 +24,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import type { DictKey } from "@/lib/dictionary";
 import { useI18n } from "@/lib/i18n";
 import { createSeed } from "@/lib/planner-logic";
+import { canUse, isGradientAvailable, isThemeAvailable } from "@/lib/plans";
 import { usePlanner } from "@/lib/planner-store";
 import { cn } from "@/lib/utils";
 
@@ -122,7 +123,11 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { t, dir } = useI18n();
   const { state } = usePlanner();
   const [open, setOpen] = useState(false);
-  const { themeId, gradientId, customGradient } = state.personalization;
+  // Only apply looks the current plan preview allows (e.g. CLEAR themes fall back on Starter).
+  const p = state.personalization;
+  const themeId = isThemeAvailable(state.plan, p.themeId) ? p.themeId : "forest";
+  const gradientId = p.gradientId && isGradientAvailable(state.plan, p.gradientId) ? p.gradientId : null;
+  const customGradient = canUse(state.plan, "customGradient") ? p.customGradient : null;
   const surfaceStyle = customGradient
     ? ({ "--app-surface": `linear-gradient(160deg, ${customGradient.from}, ${customGradient.to})` } as CSSProperties)
     : undefined;

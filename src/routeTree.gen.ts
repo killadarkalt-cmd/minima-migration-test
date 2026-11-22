@@ -19,8 +19,10 @@ import { Route as SignUpRouteImport } from './routes/sign-up'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppHabitsRouteImport } from './routes/app.habits'
 import { Route as AppNotesRouteImport } from './routes/app.notes'
+import { Route as AppPersonalizeRouteImport } from './routes/app.personalize'
 import { Route as AppPlannerRouteImport } from './routes/app.planner'
 import { Route as AppPrintRouteImport } from './routes/app.print'
+import { Route as AppStickersRouteImport } from './routes/app.stickers'
 import { Route as AppTasksRouteImport } from './routes/app.tasks'
 
 const IndexRoute = IndexRouteImport.update({
@@ -73,6 +75,11 @@ const AppNotesRoute = AppNotesRouteImport.update({
   path: '/notes',
   getParentRoute: () => AppRoute,
 } as any)
+const AppPersonalizeRoute = AppPersonalizeRouteImport.update({
+  id: '/personalize',
+  path: '/personalize',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppPlannerRoute = AppPlannerRouteImport.update({
   id: '/planner',
   path: '/planner',
@@ -81,6 +88,11 @@ const AppPlannerRoute = AppPlannerRouteImport.update({
 const AppPrintRoute = AppPrintRouteImport.update({
   id: '/print',
   path: '/print',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppStickersRoute = AppStickersRouteImport.update({
+  id: '/stickers',
+  path: '/stickers',
   getParentRoute: () => AppRoute,
 } as any)
 const AppTasksRoute = AppTasksRouteImport.update({
@@ -99,8 +111,10 @@ export interface FileRoutesByFullPath {
   '/sign-up': typeof SignUpRoute
   '/app/habits': typeof AppHabitsRoute
   '/app/notes': typeof AppNotesRoute
+  '/app/personalize': typeof AppPersonalizeRoute
   '/app/planner': typeof AppPlannerRoute
   '/app/print': typeof AppPrintRoute
+  '/app/stickers': typeof AppStickersRoute
   '/app/tasks': typeof AppTasksRoute
   '/app/': typeof AppIndexRoute
 }
@@ -113,8 +127,10 @@ export interface FileRoutesByTo {
   '/sign-up': typeof SignUpRoute
   '/app/habits': typeof AppHabitsRoute
   '/app/notes': typeof AppNotesRoute
+  '/app/personalize': typeof AppPersonalizeRoute
   '/app/planner': typeof AppPlannerRoute
   '/app/print': typeof AppPrintRoute
+  '/app/stickers': typeof AppStickersRoute
   '/app/tasks': typeof AppTasksRoute
   '/app': typeof AppIndexRoute
 }
@@ -129,8 +145,10 @@ export interface FileRoutesById {
   '/sign-up': typeof SignUpRoute
   '/app/habits': typeof AppHabitsRoute
   '/app/notes': typeof AppNotesRoute
+  '/app/personalize': typeof AppPersonalizeRoute
   '/app/planner': typeof AppPlannerRoute
   '/app/print': typeof AppPrintRoute
+  '/app/stickers': typeof AppStickersRoute
   '/app/tasks': typeof AppTasksRoute
   '/app/': typeof AppIndexRoute
 }
@@ -146,8 +164,10 @@ export interface FileRouteTypes {
     | '/sign-up'
     | '/app/habits'
     | '/app/notes'
+    | '/app/personalize'
     | '/app/planner'
     | '/app/print'
+    | '/app/stickers'
     | '/app/tasks'
     | '/app/'
   fileRoutesByTo: FileRoutesByTo
@@ -160,8 +180,10 @@ export interface FileRouteTypes {
     | '/sign-up'
     | '/app/habits'
     | '/app/notes'
+    | '/app/personalize'
     | '/app/planner'
     | '/app/print'
+    | '/app/stickers'
     | '/app/tasks'
     | '/app'
   id:
@@ -175,8 +197,10 @@ export interface FileRouteTypes {
     | '/sign-up'
     | '/app/habits'
     | '/app/notes'
+    | '/app/personalize'
     | '/app/planner'
     | '/app/print'
+    | '/app/stickers'
     | '/app/tasks'
     | '/app/'
   fileRoutesById: FileRoutesById
@@ -263,6 +287,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppNotesRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/personalize': {
+      id: '/app/personalize'
+      path: '/personalize'
+      fullPath: '/app/personalize'
+      preLoaderRoute: typeof AppPersonalizeRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/planner': {
       id: '/app/planner'
       path: '/planner'
@@ -275,6 +306,13 @@ declare module '@tanstack/react-router' {
       path: '/print'
       fullPath: '/app/print'
       preLoaderRoute: typeof AppPrintRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/stickers': {
+      id: '/app/stickers'
+      path: '/stickers'
+      fullPath: '/app/stickers'
+      preLoaderRoute: typeof AppStickersRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/tasks': {
@@ -290,8 +328,10 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppHabitsRoute: typeof AppHabitsRoute
   AppNotesRoute: typeof AppNotesRoute
+  AppPersonalizeRoute: typeof AppPersonalizeRoute
   AppPlannerRoute: typeof AppPlannerRoute
   AppPrintRoute: typeof AppPrintRoute
+  AppStickersRoute: typeof AppStickersRoute
   AppTasksRoute: typeof AppTasksRoute
   AppIndexRoute: typeof AppIndexRoute
 }
@@ -299,8 +339,10 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppHabitsRoute: AppHabitsRoute,
   AppNotesRoute: AppNotesRoute,
+  AppPersonalizeRoute: AppPersonalizeRoute,
   AppPlannerRoute: AppPlannerRoute,
   AppPrintRoute: AppPrintRoute,
+  AppStickersRoute: AppStickersRoute,
   AppTasksRoute: AppTasksRoute,
   AppIndexRoute: AppIndexRoute,
 }

@@ -85,7 +85,7 @@ function PrintPage() {
           {opts.notes ? (
             <section>
               <h2 className="border-b border-foreground/40 pb-1 text-lg">{t("print.notes")}</h2>
-              <p className="ruled mt-2 min-h-28 whitespace-pre-line text-xs leading-7">{state.weekNotes[weekKey(cursor)] ?? ""}</p>
+              <p dir="auto" className="ruled mt-2 min-h-28 whitespace-pre-line text-xs leading-7">{state.weekNotes[weekKey(cursor)] ?? ""}</p>
             </section>
           ) : null}
           {opts.habits ? (

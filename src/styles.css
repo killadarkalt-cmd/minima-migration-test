@@ -379,3 +379,7 @@
     color: var(--color-foreground);
   }
 }
+
+@utility bg-surface-swatch {
+  background: var(--app-surface);
+}

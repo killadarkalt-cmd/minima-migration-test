@@ -106,7 +106,7 @@ function PlannerPage() {
         ))}
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid gap-6 2xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div key={view} className="animate-fade min-w-0">
           {view === "month" ? (
             <MonthGrid
@@ -129,7 +129,7 @@ function PlannerPage() {
           )}
         </div>
 
-        <aside className="space-y-6">
+        <aside className="grid content-start gap-6 md:grid-cols-2 2xl:grid-cols-1">
           <Panel title={view === "day" ? t("planner.dueToday") : t("app.tasks")}>
             <TaskList tasks={sideTasks} compact />
             <div className="mt-4 border-t border-border pt-4">

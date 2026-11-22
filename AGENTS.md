@@ -1,3 +1,13 @@
+## Project rules
+
+- Demo planner data lives in a single reducer (`src/lib/planner-logic.ts`) persisted to localStorage by `PlannerProvider`; the digital planner, dashboard and printable page all read this one state so paper and screen never diverge.
+- The `/app` layout route is `ssr: false` because its data comes from browser storage; public marketing/auth pages stay SSR.
+- Plan gating goes through `src/lib/plans.ts` (`canUse`, `isThemeAvailable`, `isGradientAvailable`); never check plan names inline.
+- All UI copy goes through `useI18n().t()` with keys in `src/lib/dictionary.ts`; the Arabic dictionary is typed against the English keys so missing translations fail typecheck.
+- Use logical CSS properties (ms/me/ps/pe/start/end) and `rtl:` variants so Arabic RTL works; never letter-space Arabic (use the `eyebrow` utility).
+- Planner themes and gradients are CSS `[data-theme]` / `[data-gradient]` overrides in `src/styles.css`, so swatches reuse the same tokens.
+- Session-only uploads (custom stickers) carry `customSrc` and are stripped by `serializeState` so they are never persisted.
+
 <!-- LOVABLE:BEGIN -->
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting

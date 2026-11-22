@@ -59,22 +59,34 @@ export function habitStreak(habit: Habit, today: Date): number {
   return streak;
 }
 
-/** Lay out overlapping entries of one day into side-by-side lanes. */
+/** Lay out overlapping entries of one day into side-by-side lanes (lanes counted per overlap cluster). */
 export function layoutDay(entries: ScheduleEntry[]) {
   const sorted = [...entries].sort((a, b) => timeToMinutes(a.start) - timeToMinutes(b.start));
-  const laneEnds: number[] = [];
-  const placed = sorted.map((entry) => {
+  const result: { entry: ScheduleEntry; lane: number; lanes: number }[] = [];
+  let cluster: { entry: ScheduleEntry; lane: number }[] = [];
+  let laneEnds: number[] = [];
+  let clusterEnd = -1;
+  const flush = () => {
+    const lanes = Math.max(1, laneEnds.length);
+    for (const c of cluster) result.push({ ...c, lanes });
+    cluster = [];
+    laneEnds = [];
+  };
+  for (const entry of sorted) {
     const start = timeToMinutes(entry.start);
-    let lane = laneEnds.findIndex((end) => end <= start);
+    const end = timeToMinutes(entry.end);
+    if (start >= clusterEnd) flush();
+    let lane = laneEnds.findIndex((e) => e <= start);
     if (lane === -1) {
       lane = laneEnds.length;
       laneEnds.push(0);
     }
-    laneEnds[lane] = timeToMinutes(entry.end);
-    return { entry, lane };
-  });
-  const lanes = Math.max(1, laneEnds.length);
-  return placed.map((p) => ({ ...p, lanes }));
+    laneEnds[lane] = end;
+    clusterEnd = Math.max(clusterEnd, end);
+    cluster.push({ entry, lane });
+  }
+  flush();
+  return result;
 }
 
 export function upcomingDeadlines(tasks: Task[], today: Date, limit = 5) {
