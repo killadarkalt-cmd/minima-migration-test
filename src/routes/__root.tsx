@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import { Toaster } from "@/components/ui/sonner";
+import { AuthSessionProvider } from "@/lib/auth-session";
 import { LanguageProvider } from "@/lib/i18n";
 
 import appCss from "../styles.css?url";
@@ -129,11 +130,13 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <AuthSessionProvider>
       <LanguageProvider>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
         <Toaster position="bottom-center" />
       </LanguageProvider>
+      </AuthSessionProvider>
     </QueryClientProvider>
   );
 }

@@ -1,15 +1,22 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState, type FormEvent } from "react";
 
-import { AuthField, AuthShell, isEmail, NotConnectedResult } from "@/components/auth/AuthShell";
+import { AuthField, AuthShell, AuthStatus, isEmail, SubmitButton } from "@/components/auth/AuthShell";
 import { Button } from "@/components/ui/button";
+import { supabase } from "@/integrations/supabase/client";
+import type { DictKey } from "@/lib/dictionary";
+import { authErrorKey } from "@/lib/auth-errors";
+import { useAuthSession } from "@/lib/auth-session";
 import { useI18n } from "@/lib/i18n";
+import { safeRedirect } from "@/lib/planner-sync";
 
 export const Route = createFileRoute("/sign-in")({
+  validateSearch: (search: Record<string, unknown>): { redirect?: string } =>
+    typeof search["redirect"] === "string" ? { redirect: search["redirect"] } : {},
   head: () => ({
     meta: [
       { title: "Sign in — MINIMA" },
-      { name: "description", content: "Sign in to your MINIMA student planner (design preview — accounts not connected yet)." },
+      { name: "description", content: "Sign in to your private MINIMA student planner." },
       { property: "og:title", content: "Sign in — MINIMA" },
       { property: "og:description", content: "Sign in to the MINIMA student planner." },
       { property: "og:type", content: "website" },
@@ -21,18 +28,49 @@ export const Route = createFileRoute("/sign-in")({
 
 function SignIn() {
   const { t } = useI18n();
+  const search = Route.useSearch();
+  const navigate = useNavigate();
+  const { ready, session } = useAuthSession();
+  const target = safeRedirect(search.redirect);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [formError, setFormError] = useState<DictKey | null>(null);
+  const [pending, setPending] = useState(false);
+  const [resend, setResend] = useState<"idle" | "sending" | "sent" | "failed">("idle");
 
-  function onSubmit(e: FormEvent) {
+  // Already signed in (or just confirmed an email link): go straight to the planner.
+  useEffect(() => {
+    if (ready && session) void navigate({ href: target, replace: true });
+  }, [ready, session, target, navigate]);
+
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
     const next: typeof errors = {};
     if (!isEmail(email)) next.email = t("auth.err.email");
-    if (password.length < 8) next.password = t("auth.err.password");
+    if (!password) next.password = t("auth.err.passwordRequired");
     setErrors(next);
-    setSubmitted(Object.keys(next).length === 0);
+    setFormError(null);
+    setResend("idle");
+    if (Object.keys(next).length > 0) return;
+    setPending(true);
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    setPending(false);
+    if (error) {
+      setFormError(authErrorKey(error));
+      return;
+    }
+    void navigate({ href: target, replace: true });
+  }
+
+  async function resendConfirmation() {
+    setResend("sending");
+    const { error } = await supabase.auth.resend({
+      type: "signup",
+      email: email.trim(),
+      options: { emailRedirectTo: `${window.location.origin}/sign-in` },
+    });
+    setResend(error ? "failed" : "sent");
   }
 
   return (
@@ -48,6 +86,7 @@ function SignIn() {
         </>
       }
     >
+      {search.redirect ? <AuthStatus tone="info" className="mb-6">{t("auth.signInToContinue")}</AuthStatus> : null}
       <form onSubmit={onSubmit} noValidate className="space-y-5">
         <AuthField id="email" label={t("auth.email")} type="email" autoComplete="email" value={email} onChange={setEmail} error={errors.email} />
         <AuthField
@@ -64,11 +103,27 @@ function SignIn() {
             </Link>
           }
         />
-        <Button type="submit" size="xl" className="w-full">
+        <SubmitButton pending={pending} pendingLabel={t("auth.signIn.pending")}>
           {t("auth.signIn.submit")}
-        </Button>
+        </SubmitButton>
       </form>
-      {submitted ? <NotConnectedResult message={t("auth.result.signIn")} /> : null}
+      {formError ? (
+        <AuthStatus tone="error" className="mt-6" title={t("auth.signIn.failed")}>
+          <p>{t(formError)}</p>
+          {formError === "auth.err.unconfirmed" ? (
+            <div className="mt-3">
+              {resend === "sent" ? (
+                <p>{t("auth.resend.sent")}</p>
+              ) : (
+                <Button type="button" size="sm" variant="outline" onClick={() => void resendConfirmation()} disabled={resend === "sending"}>
+                  {t("auth.resend.button")}
+                </Button>
+              )}
+              {resend === "failed" ? <p className="mt-2">{t("auth.err.rate")}</p> : null}
+            </div>
+          ) : null}
+        </AuthStatus>
+      ) : null}
     </AuthShell>
   );
 }

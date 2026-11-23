@@ -1,8 +1,13 @@
-import { Link, useRouterState } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   ArrowLeft,
   CalendarRange,
+  CloudAlert,
+  CloudCheck,
   Gem,
+  Loader2,
+  LogOut,
   LayoutDashboard,
   ListChecks,
   Menu,
@@ -10,11 +15,12 @@ import {
   Palette,
   Printer,
   Repeat,
-  RotateCcw,
   Sticker,
 } from "lucide-react";
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { toast } from "sonner";
+
+import { supabase } from "@/integrations/supabase/client";
 
 import { LanguageToggle } from "@/components/site/LanguageToggle";
 import { Logo } from "@/components/site/Logo";
@@ -23,9 +29,8 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import type { DictKey } from "@/lib/dictionary";
 import { useI18n } from "@/lib/i18n";
-import { createSeed } from "@/lib/planner-logic";
 import { canUse, isGradientAvailable, isThemeAvailable } from "@/lib/plans";
-import { usePlanner } from "@/lib/planner-store";
+import { usePlanner, usePlannerSync, type SyncStatus } from "@/lib/planner-store";
 import { cn } from "@/lib/utils";
 
 type AppPath = "/app" | "/app/planner" | "/app/tasks" | "/app/notes" | "/app/habits" | "/app/personalize" | "/app/stickers" | "/app/print";
@@ -41,16 +46,58 @@ const NAV: { to: AppPath; label: DictKey; icon: typeof LayoutDashboard }[] = [
   { to: "/app/print", label: "app.print", icon: Printer },
 ];
 
-function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
+const STATUS_KEY: Record<SyncStatus, DictKey> = {
+  saved: "sync.saved",
+  pending: "sync.saving",
+  saving: "sync.saving",
+  error: "sync.error",
+  conflict: "sync.conflictShort",
+};
+
+/** Small live indicator of whether the planner is saved to the account. */
+export function SyncIndicator({ className }: { className?: string }) {
+  const { t } = useI18n();
+  const { status } = usePlannerSync();
+  const Icon = status === "saved" ? CloudCheck : status === "pending" || status === "saving" ? Loader2 : CloudAlert;
+  return (
+    <span role="status" aria-live="polite" className={cn("inline-flex items-center gap-1.5 text-xs", status === "error" || status === "conflict" ? "text-destructive" : "text-muted-foreground", className)}>
+      <Icon className={cn("size-3.5", (status === "pending" || status === "saving") && "animate-spin motion-reduce:animate-none")} aria-hidden="true" />
+      {t(STATUS_KEY[status])}
+    </span>
+  );
+}
+
+function useSignOut() {
+  const { t } = useI18n();
+  const { flush } = usePlannerSync();
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  const [pending, setPending] = useState(false);
+  async function signOut() {
+    setPending(true);
+    const saved = await flush();
+    if (!saved && !window.confirm(t("sync.signOutUnsaved"))) {
+      setPending(false);
+      return;
+    }
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      setPending(false);
+      toast.error(t("auth.err.signOut"));
+      return;
+    }
+    void navigate({ to: "/sign-in", replace: true });
+  }
+  return { signOut, pending };
+}
+
+function SidebarContent({ onNavigate, email }: { onNavigate?: () => void; email: string }) {
   const { t } = useI18n();
   const { state, dispatch } = usePlanner();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-
-  function resetDemo() {
-    if (!window.confirm(t("app.resetConfirm"))) return;
-    dispatch({ type: "reset", state: { ...createSeed(new Date()), personalization: state.personalization, plan: state.plan } });
-    toast.success(t("app.resetDone"));
-  }
+  const { signOut, pending } = useSignOut();
 
   return (
     <div className="flex h-full flex-col gap-6">
@@ -99,13 +146,14 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           <p className="mt-2 text-[0.7rem] leading-snug text-muted-foreground">{t("app.previewNote")}</p>
         </div>
         <div className="space-y-1 px-1">
-          <p className="text-xs font-medium">{t("app.demoTitle")}</p>
-          <p className="text-[0.7rem] leading-snug text-muted-foreground">{t("app.demoBody")}</p>
+          <p className="text-xs font-medium">{t("app.account")}</p>
+          <p className="truncate text-[0.7rem] leading-snug text-muted-foreground" dir="ltr" title={email}>{email}</p>
+          <SyncIndicator />
         </div>
         <div className="flex flex-col gap-1">
-          <Button variant="ghost" size="sm" className="justify-start text-muted-foreground" onClick={resetDemo}>
-            <RotateCcw aria-hidden="true" />
-            {t("app.reset")}
+          <Button variant="ghost" size="sm" className="justify-start text-muted-foreground" onClick={() => void signOut()} disabled={pending} aria-busy={pending}>
+            {pending ? <Loader2 className="animate-spin motion-reduce:animate-none" aria-hidden="true" /> : <LogOut className="rtl:rotate-180" aria-hidden="true" />}
+            {t("app.signOut")}
           </Button>
           <Button asChild variant="ghost" size="sm" className="justify-start text-muted-foreground">
             <Link to="/">
@@ -119,9 +167,36 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-export function AppShell({ children }: { children: ReactNode }) {
+/** Shown only when a save failed or another device changed the planner. */
+function SyncBanner() {
+  const { t } = useI18n();
+  const { status, retry, resolveConflict } = usePlannerSync();
+  if (status !== "error" && status !== "conflict") return null;
+  return (
+    <div role="alert" className="mx-auto mt-4 flex max-w-7xl flex-wrap items-center gap-3 rounded-lg border border-destructive/30 bg-card px-4 py-3 text-sm md:mx-8 print:hidden">
+      <CloudAlert className="size-4 shrink-0 text-destructive" aria-hidden="true" />
+      <p className="min-w-0 flex-1">{t(status === "error" ? "sync.errorBody" : "sync.conflictBody")}</p>
+      {status === "error" ? (
+        <Button size="sm" variant="outline" onClick={retry}>{t("sync.retry")}</Button>
+      ) : (
+        <div className="flex flex-wrap gap-2">
+          <Button size="sm" variant="outline" onClick={() => resolveConflict("load")}>{t("sync.loadLatest")}</Button>
+          <Button size="sm" onClick={() => resolveConflict("keep")}>{t("sync.keepMine")}</Button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function AppShell({ children, email }: { children: ReactNode; email: string }) {
   const { t, dir } = useI18n();
   const { state } = usePlanner();
+  const { importedFromBrowser } = usePlannerSync();
+  useEffect(() => {
+    if (importedFromBrowser) toast.success(t("sync.imported"));
+    // Announce once per import; t changes with language only.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [importedFromBrowser]);
   const [open, setOpen] = useState(false);
   // Only apply looks the current plan preview allows (e.g. CLEAR themes fall back on Starter).
   const p = state.personalization;
@@ -135,7 +210,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div data-theme={themeId} data-gradient={customGradient ? undefined : (gradientId ?? undefined)} style={surfaceStyle} className="bg-app-surface min-h-screen print:bg-none">
       <aside className="fixed inset-y-0 start-0 z-30 hidden w-64 border-e border-sidebar-border bg-sidebar/80 p-4 backdrop-blur-md lg:block print:hidden">
-        <SidebarContent />
+        <SidebarContent email={email} />
       </aside>
 
       <div className="lg:ps-64 print:ps-0">
@@ -148,23 +223,21 @@ export function AppShell({ children }: { children: ReactNode }) {
             </SheetTrigger>
             <SheetContent side={dir === "rtl" ? "right" : "left"} className="w-72 bg-sidebar p-4">
               <SheetTitle className="sr-only">{t("app.nav")}</SheetTitle>
-              <SidebarContent onNavigate={() => setOpen(false)} />
+              <SidebarContent email={email} onNavigate={() => setOpen(false)} />
             </SheetContent>
           </Sheet>
           <span className="lg:hidden">
             <Logo to="/app" />
           </span>
           <div className="ms-auto flex items-center gap-2">
-            <span className="hidden items-center gap-2 rounded-full border border-notice-foreground/20 bg-notice px-3 py-1 text-xs text-notice-foreground sm:inline-flex">
-              <span className="size-1.5 rounded-full bg-notice-foreground" aria-hidden="true" />
-              {t("demo.badge")} · {t("demo.local")}
-            </span>
+            <SyncIndicator className="hidden sm:inline-flex" />
             <LanguageToggle />
-            <span className="grid size-9 place-items-center rounded-full bg-accent font-display text-sm text-accent-foreground" title={t("app.student")} aria-label={t("app.student")}>
-              {t("app.student").charAt(0)}
+            <span className="grid size-9 place-items-center rounded-full bg-accent font-display text-sm uppercase text-accent-foreground" title={email} aria-label={t("app.signedInAs", { email })}>
+              {(email.charAt(0) || "M").toUpperCase()}
             </span>
           </div>
         </header>
+        <SyncBanner />
         <main className="mx-auto max-w-7xl px-4 py-8 md:px-8 md:py-10 print:max-w-none print:p-0">{children}</main>
       </div>
     </div>

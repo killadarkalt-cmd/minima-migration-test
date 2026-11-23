@@ -1,13 +1,13 @@
-import { Link } from "@tanstack/react-router";
+import { CheckCircle2, CircleAlert, Info, Loader2 } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { LanguageToggle } from "@/components/site/LanguageToggle";
 import { Logo } from "@/components/site/Logo";
-import { Notice } from "@/components/site/Notice";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useI18n } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 export function AuthShell({ title, sub, children, footer }: { title: string; sub: string; children: ReactNode; footer: ReactNode }) {
   const { t } = useI18n();
@@ -30,7 +30,6 @@ export function AuthShell({ title, sub, children, footer }: { title: string; sub
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12">
           <h1 className="animate-rise text-4xl">{title}</h1>
           <p className="mt-2 animate-rise text-muted-foreground [animation-delay:60ms]">{sub}</p>
-          <Notice className="mt-6">{t("auth.notice")}</Notice>
           <div className="mt-8 animate-rise [animation-delay:120ms]">{children}</div>
           <div className="mt-8 text-center text-sm text-muted-foreground">{footer}</div>
         </div>
@@ -83,17 +82,41 @@ export function AuthField({
   );
 }
 
-/** Shown after submit: states plainly that nothing happened, because no auth is configured. */
-export function NotConnectedResult({ message }: { message: string }) {
-  const { t } = useI18n();
+/** Result of an auth request: success, error or info. Errors are announced assertively. */
+export function AuthStatus({ tone, title, children, className }: { tone: "success" | "error" | "info"; title?: string; children?: ReactNode; className?: string }) {
+  const Icon = tone === "success" ? CheckCircle2 : tone === "error" ? CircleAlert : Info;
   return (
-    <div role="status" aria-live="polite" className="card-paper mt-6 space-y-4 p-5">
-      <p className="font-semibold">{t("auth.result.title")}</p>
-      <p className="text-sm leading-relaxed text-muted-foreground">{message}</p>
-      <Button asChild variant="soft" className="w-full">
-        <Link to="/app">{t("auth.result.demo")}</Link>
-      </Button>
+    <div
+      role={tone === "error" ? "alert" : "status"}
+      aria-live={tone === "error" ? "assertive" : "polite"}
+      className={cn(
+        "flex gap-3 rounded-lg border px-4 py-3 text-sm",
+        tone === "error" ? "border-destructive/30 bg-destructive/5 text-foreground" : "border-border bg-card",
+        className,
+      )}
+    >
+      <Icon className={cn("mt-0.5 size-4 shrink-0", tone === "error" ? "text-destructive" : "text-primary")} aria-hidden="true" />
+      <div className="min-w-0 space-y-1">
+        {title ? <p className="font-semibold">{title}</p> : null}
+        {children ? <div className="leading-relaxed text-muted-foreground">{children}</div> : null}
+      </div>
     </div>
+  );
+}
+
+/** Full-width submit button with a spinner while the request runs. */
+export function SubmitButton({ pending, children, pendingLabel }: { pending: boolean; children: ReactNode; pendingLabel: string }) {
+  return (
+    <Button type="submit" size="xl" className="w-full" disabled={pending} aria-busy={pending}>
+      {pending ? (
+        <>
+          <Loader2 className="animate-spin motion-reduce:animate-none" aria-hidden="true" />
+          {pendingLabel}
+        </>
+      ) : (
+        children
+      )}
+    </Button>
   );
 }
 
