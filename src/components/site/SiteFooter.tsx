@@ -29,6 +29,11 @@ export function SiteFooter() {
           <ul className="space-y-2.5 text-sm">
             <li><Link to="/sign-in" className="nav-link">{t("nav.signIn")}</Link></li>
             <li><Link to="/sign-up" className="nav-link">{t("footer.signUp")}</Link></li>
+            <li><Link to="/products" className="nav-link">{t("footer.products")}</Link></li>
+            <li><Link to="/about" className="nav-link">{t("footer.about")}</Link></li>
+            <li><Link to="/contact" className="nav-link">{t("footer.contact")}</Link></li>
+            <li><Link to="/privacy" className="nav-link">{t("footer.privacy")}</Link></li>
+            <li><Link to="/refunds" className="nav-link">{t("footer.refunds")}</Link></li>
           </ul>
         </div>
       </div>
