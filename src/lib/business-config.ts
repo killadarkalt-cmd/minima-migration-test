@@ -13,6 +13,8 @@ export interface BusinessConfig {
   country: { en: string; ar: string } | null;
   supportEmail: string | null;
   supportPhone: string | null;
+  supportPhones: string[];
+  social: { label: string; href: string }[];
   supportHours: { en: string; ar: string } | null;
   /** ISO 4217 currency, e.g. "EGP". */
   currency: string | null;
@@ -28,10 +30,15 @@ export const BUSINESS: BusinessConfig = {
   tradeName: "MINIMA",
   registrationNumber: null,
   taxNumber: null,
-  address: null,
-  country: null,
-  supportEmail: null,
-  supportPhone: null,
+  address: { en: "Ismailia 1, Ismailia, Egypt", ar: "الإسماعيلية 1، الإسماعيلية، مصر" },
+  country: { en: "Egypt", ar: "مصر" },
+  supportEmail: "Minimaplanner@gmail.com",
+  supportPhone: "01515785364",
+  supportPhones: ["01515785364", "01033925364"],
+  social: [
+    { label: "Instagram", href: "https://www.instagram.com/minima_planner?bqrl=MTl3OThmeXo5M29yOQ==" },
+    { label: "TikTok", href: "https://www.tiktok.com/@minima_planner" },
+  ],
   supportHours: null,
   currency: "EGP",
   refundWindowDays: null,
