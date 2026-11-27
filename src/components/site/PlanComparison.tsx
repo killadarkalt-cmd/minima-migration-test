@@ -4,11 +4,12 @@ import { Check, Minus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { DictKey } from "@/lib/dictionary";
+import { PRODUCTS, getProduct } from "@/lib/catalog-products";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-const STARTER: DictKey[] = ["feat.core", "feat.views", "feat.tasks", "feat.notes", "feat.habits", "feat.print", "feat.themes", "feat.stickers"];
-const CLEAR: DictKey[] = ["feat.everythingStarter", "feat.allThemes", "feat.customGradient", "feat.upload", "feat.layouts", "feat.saved"];
+const STARTER = getProduct("starter").features;
+const CLEAR = getProduct("clear").features;
 
 const TABLE: { key: DictKey; starter: boolean }[] = [
   { key: "feat.core", starter: true },
@@ -72,10 +73,10 @@ export function PlanComparison({ showTable = false }: { showTable?: boolean }) {
         </article>
       </div>
       <div className="grid gap-4 sm:grid-cols-3">
-        {(["PLUS", "PRO", "MAX"] as const).map((n) => (
-          <article key={n} className="card-paper p-6 opacity-90">
-            <h3 className="text-2xl" dir="ltr">MINIMA {n}</h3>
-            <p className="mt-3 font-display text-xl">{t(`plan.${n.toLowerCase() as "plus" | "pro" | "max"}.price`)}</p>
+        {PRODUCTS.filter((p) => p.status === "comingSoon").map((p) => (
+          <article key={p.id} className="card-paper p-6 opacity-90">
+            <h3 className="text-2xl" dir="ltr">{t(p.nameKey)}</h3>
+            <p className="mt-3 font-display text-xl">{t(`plan.${p.id as "plus" | "pro" | "max"}.price`)}</p>
             <Badge variant="outline" className="mt-4">{t("plan.more.soon")}</Badge>
           </article>
         ))}
@@ -84,13 +85,14 @@ export function PlanComparison({ showTable = false }: { showTable?: boolean }) {
 
       {showTable ? (
         <div className="card-paper overflow-x-auto">
-          <table className="w-full min-w-[520px] text-sm">
+          <table className="w-full min-w-[850px] text-sm">
             <caption className="sr-only">{t("plans.compare")}</caption>
             <thead>
               <tr className="border-b border-border text-start">
                 <th scope="col" className="p-4 text-start font-medium text-muted-foreground">{t("plans.tableFeature")}</th>
-                <th scope="col" className="p-4 text-center font-semibold">{t("plan.starter.name")}</th>
-                <th scope="col" className="p-4 text-center font-semibold" dir="ltr">{t("plan.clear.name")}</th>
+                <th scope="col" className="p-4 text-center font-semibold">{t("plan.starter.name")}<p className="mt-1 font-normal">{t("plan.starter.price")}</p></th>
+                <th scope="col" className="p-4 text-center font-semibold"><bdi>{t("plan.clear.name")}</bdi><p className="mt-1 font-normal">{t("plan.clear.price")}</p><p className="mt-1 text-xs font-normal">{t("plan.clear.badge")}</p></th>
+                {PRODUCTS.filter((p) => p.status === "comingSoon").map((p) => <th key={p.id} scope="col" className="p-4 text-center font-semibold"><bdi>{t(p.nameKey)}</bdi><p className="mt-1 font-normal">{t(`plan.${p.id as "plus" | "pro" | "max"}.price`)}</p><p className="mt-1 text-xs font-normal">{t("plan.more.soon")}</p></th>)}
               </tr>
             </thead>
             <tbody>
@@ -98,7 +100,8 @@ export function PlanComparison({ showTable = false }: { showTable?: boolean }) {
                 <tr key={row.key} className="border-b border-border/60 last:border-0">
                   <th scope="row" className="p-4 text-start font-normal">{t(row.key)}</th>
                   <td className="p-4 text-center"><Mark on={row.starter} /></td>
-                  <td className="p-4 text-center"><Mark on /></td>
+                  <td className="p-4 text-center"><span className="text-xs">{t("cat.previewFeatures")}</span></td>
+                   {PRODUCTS.filter((p) => p.status === "comingSoon").map((p) => <td key={p.id} className="p-4 text-center"><span className="text-xs text-muted-foreground">{t("plan.more.soon")}</span></td>)}
                 </tr>
               ))}
             </tbody>

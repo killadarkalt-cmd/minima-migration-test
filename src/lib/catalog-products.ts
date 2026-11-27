@@ -1,41 +1,35 @@
 import type { DictKey } from "./dictionary";
 
 export type BillingCycle = "monthly" | "yearly";
-
 export interface Product {
-  id: "starter" | "clear";
+  id: "starter" | "clear" | "plus" | "pro" | "max";
   nameKey: DictKey;
   descKey: DictKey;
   longKey: DictKey;
   features: DictKey[];
-  /** Price in minor units per cycle. null = not set by the owner yet. Starter is free (0). */
   prices: Record<BillingCycle, number | null>;
-  /** Paid digital subscription vs free tier. */
-  paid: boolean;
+  status: "available" | "preview" | "comingSoon";
+  canPurchase: false;
 }
 
 export const PRODUCTS: readonly Product[] = [
   {
-    id: "starter",
-    nameKey: "plan.starter.name",
-    descKey: "plan.starter.desc",
-    longKey: "cat.starter.long",
+    id: "starter", nameKey: "plan.starter.name", descKey: "plan.starter.desc", longKey: "cat.starter.long",
     features: ["feat.core", "feat.views", "feat.tasks", "feat.notes", "feat.habits", "feat.print", "feat.themes", "feat.stickers"],
-    prices: { monthly: 0, yearly: 0 },
-    paid: false,
+    prices: { monthly: 0, yearly: null }, status: "available", canPurchase: false,
   },
   {
-    id: "clear",
-    nameKey: "plan.clear.name",
-    descKey: "plan.clear.desc",
-    longKey: "cat.clear.long",
+    id: "clear", nameKey: "plan.clear.name", descKey: "plan.clear.desc", longKey: "cat.clear.long",
     features: ["feat.everythingStarter", "feat.allThemes", "feat.customGradient", "feat.upload", "feat.layouts", "feat.saved"],
-    // Owner must set these before Paymob review; never invent them.
-    prices: { monthly: 4900, yearly: null },
-    paid: true,
+    prices: { monthly: 4900, yearly: null }, status: "preview", canPurchase: false,
   },
+  { id: "plus", nameKey: "plan.plus.name", descKey: "plan.more.soon", longKey: "cat.soon.long", features: [], prices: { monthly: 9900, yearly: null }, status: "comingSoon", canPurchase: false },
+  { id: "pro", nameKey: "plan.pro.name", descKey: "plan.more.soon", longKey: "cat.soon.long", features: [], prices: { monthly: 19900, yearly: null }, status: "comingSoon", canPurchase: false },
+  { id: "max", nameKey: "plan.max.name", descKey: "plan.more.soon", longKey: "cat.soon.long", features: [], prices: { monthly: 29900, yearly: null }, status: "comingSoon", canPurchase: false },
 ];
 
 export function getProduct(id: string | undefined): Product {
-  return PRODUCTS.find((p) => p.id === id) ?? (PRODUCTS[1] as Product);
+  const product = PRODUCTS.find((p) => p.id === id) ?? PRODUCTS.find((p) => p.id === "clear");
+  if (!product) throw new Error("Missing CLEAR catalogue entry");
+  return product;
 }

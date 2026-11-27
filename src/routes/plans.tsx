@@ -9,10 +9,10 @@ import { useI18n } from "@/lib/i18n";
 export const Route = createFileRoute("/plans")({
   head: () => ({
     meta: [
-      { title: "Plans — Starter & MINIMA CLEAR" },
-      { name: "description", content: "Compare MINIMA Starter (free) with the MINIMA CLEAR concept tier. Pricing to be announced." },
-      { property: "og:title", content: "MINIMA Plans — Starter & CLEAR" },
-      { property: "og:description", content: "Compare the free Starter planner with the MINIMA CLEAR concept tier." },
+      { title: "Five monthly plans — MINIMA" },
+      { name: "description", content: "Starter free; CLEAR 49 EGP concept preview; PLUS 99, PRO 199 and MAX 299 EGP coming soon. Monthly prices are informational; no paid purchases." },
+      { property: "og:title", content: "Five monthly plans — MINIMA" },
+      { property: "og:description", content: "Compare Starter, CLEAR concept preview, and coming-soon PLUS, PRO and MAX. No paid subscriptions are launched." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

@@ -38,3 +38,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Public plan features, availability and monthly numeric prices use `src/lib/catalog-products.ts`; comparison and product pages reuse it so catalogue status stays consistent.
