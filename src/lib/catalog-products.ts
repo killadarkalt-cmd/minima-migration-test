@@ -31,7 +31,7 @@ export const PRODUCTS: readonly Product[] = [
     longKey: "cat.clear.long",
     features: ["feat.everythingStarter", "feat.allThemes", "feat.customGradient", "feat.upload", "feat.layouts", "feat.saved"],
     // Owner must set these before Paymob review; never invent them.
-    prices: { monthly: null, yearly: null },
+    prices: { monthly: 4900, yearly: null },
     paid: true,
   },
 ];

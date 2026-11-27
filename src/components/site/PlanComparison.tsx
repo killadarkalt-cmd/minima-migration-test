@@ -71,6 +71,15 @@ export function PlanComparison({ showTable = false }: { showTable?: boolean }) {
           </Button>
         </article>
       </div>
+      <div className="grid gap-4 sm:grid-cols-3">
+        {(["PLUS", "PRO", "MAX"] as const).map((n) => (
+          <article key={n} className="card-paper p-6 opacity-90">
+            <h3 className="text-2xl" dir="ltr">MINIMA {n}</h3>
+            <p className="mt-3 font-display text-xl">{t(`plan.${n.toLowerCase() as "plus" | "pro" | "max"}.price`)}</p>
+            <Badge variant="outline" className="mt-4">{t("plan.more.soon")}</Badge>
+          </article>
+        ))}
+      </div>
       <p className="text-center text-sm text-muted-foreground">{t("plans.noPricing")}</p>
 
       {showTable ? (

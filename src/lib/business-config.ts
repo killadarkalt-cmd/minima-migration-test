@@ -33,7 +33,7 @@ export const BUSINESS: BusinessConfig = {
   supportEmail: null,
   supportPhone: null,
   supportHours: null,
-  currency: null,
+  currency: "EGP",
   refundWindowDays: null,
   policiesEffectiveDate: null,
   paymob: { merchantApproved: false, credentialsConfigured: false },
