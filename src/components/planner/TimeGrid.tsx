@@ -3,7 +3,13 @@ import type { CSSProperties } from "react";
 
 import { categoryClass } from "@/lib/catalog";
 import { useI18n } from "@/lib/i18n";
-import { DAY_END_HOUR, DAY_START_HOUR, layoutDay, timeToMinutes, toISODate } from "@/lib/planner-logic";
+import {
+  DAY_END_HOUR,
+  DAY_START_HOUR,
+  layoutDay,
+  timeToMinutes,
+  toISODate,
+} from "@/lib/planner-logic";
 import type { ScheduleEntry } from "@/lib/planner-types";
 import { cn } from "@/lib/utils";
 
@@ -24,17 +30,30 @@ export function TimeGrid({
 }) {
   const { t, formatDate } = useI18n();
   const hourPx = density === "compact" ? 40 : 56;
-  const cols: CSSProperties = { gridTemplateColumns: `3.5rem repeat(${days.length}, minmax(0, 1fr))` };
-  const hourLabel = (h: number) => formatDate(new Date(2000, 0, 1, h), { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  const cols: CSSProperties = {
+    gridTemplateColumns: `3.5rem repeat(${days.length}, minmax(0, 1fr))`,
+  };
+  const hourLabel = (h: number) =>
+    formatDate(new Date(2000, 0, 1, h), { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
   return (
-    <div className="card-paper overflow-x-auto">
+    <div
+      className="card-paper overflow-x-auto"
+      tabIndex={0}
+      role="region"
+      aria-label={t("dash.week")}
+    >
       <div className={cn(days.length > 1 && "min-w-[760px]")}>
-        <div className="sticky top-0 z-10 grid border-b border-border bg-card/95 backdrop-blur" style={cols}>
+        <div
+          className="sticky top-0 z-10 grid border-b border-border bg-card/95 backdrop-blur"
+          style={cols}
+        >
           <span />
           {days.map((d) => (
             <div key={d.toISOString()} className="flex flex-col items-center gap-0.5 py-3">
-              <span className="text-xs text-muted-foreground">{formatDate(d, { weekday: days.length > 1 ? "short" : "long" })}</span>
+              <span className="text-xs text-muted-foreground">
+                {formatDate(d, { weekday: days.length > 1 ? "short" : "long" })}
+              </span>
               <span
                 className={cn(
                   "grid size-8 place-items-center rounded-full font-display text-lg",
@@ -51,7 +70,9 @@ export function TimeGrid({
           <div>
             {HOURS.map((h) => (
               <div key={h} className="relative text-end" style={{ height: hourPx }}>
-                <span className="absolute -top-2 end-2 text-[0.68rem] tabular-nums text-muted-foreground">{h === DAY_START_HOUR ? "" : hourLabel(h)}</span>
+                <span className="absolute -top-2 end-2 text-[0.68rem] tabular-nums text-muted-foreground">
+                  {h === DAY_START_HOUR ? "" : hourLabel(h)}
+                </span>
               </div>
             ))}
           </div>
@@ -60,7 +81,10 @@ export function TimeGrid({
             const dayLabel = formatDate(d, { weekday: "long", day: "numeric", month: "short" });
             const placed = layoutDay(entries.filter((e) => e.date === iso));
             return (
-              <div key={iso} className={cn("relative border-s border-border/70", isToday(d) && "bg-accent/25")}>
+              <div
+                key={iso}
+                className={cn("relative border-s border-border/70", isToday(d) && "bg-accent/25")}
+              >
                 {HOURS.map((h) => {
                   const time = `${String(h).padStart(2, "0")}:00`;
                   return (
@@ -95,8 +119,13 @@ export function TimeGrid({
                         width: `calc(${width}% - 6px)`,
                       }}
                     >
-                      <span className="block truncate text-xs font-semibold leading-tight">{entry.title}</span>
-                      <span className="block truncate text-[0.66rem] tabular-nums opacity-70" dir="ltr">
+                      <span className="block truncate text-xs font-semibold leading-tight">
+                        {entry.title}
+                      </span>
+                      <span
+                        className="block truncate text-[0.66rem] tabular-nums opacity-70"
+                        dir="ltr"
+                      >
                         {entry.start}–{entry.end}
                       </span>
                     </button>

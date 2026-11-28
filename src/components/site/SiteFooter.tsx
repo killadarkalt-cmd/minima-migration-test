@@ -17,28 +17,82 @@ export function SiteFooter() {
         <div>
           <h2 className="eyebrow mb-4 font-sans text-muted-foreground">{t("footer.product")}</h2>
           <ul className="space-y-2.5 text-sm">
-            <li><Link to="/app/planner" className="nav-link">{t("footer.planner")}</Link></li>
-            <li><Link to="/app/print" className="nav-link">{t("footer.print")}</Link></li>
-            <li><Link to="/app/personalize" className="nav-link">{t("footer.personalize")}</Link></li>
-            <li><Link to="/plans" className="nav-link">{t("nav.plans")}</Link></li>
-            <li><Link to="/checkout" className="nav-link">{t("footer.checkout")}</Link></li>
+            <li>
+              <Link to="/app/planner" className="nav-link">
+                {t("footer.planner")}
+              </Link>
+            </li>
+            <li>
+              <Link to="/app/print" className="nav-link">
+                {t("footer.print")}
+              </Link>
+            </li>
+            <li>
+              <Link to="/app/personalize" className="nav-link">
+                {t("footer.personalize")}
+              </Link>
+            </li>
+            <li>
+              <Link to="/plans" className="nav-link">
+                {t("nav.plans")}
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/checkout"
+                search={{ plan: "clear", cycle: "monthly" }}
+                className="nav-link"
+              >
+                {t("footer.checkout")}
+              </Link>
+            </li>
           </ul>
         </div>
         <div>
           <h2 className="eyebrow mb-4 font-sans text-muted-foreground">{t("footer.account")}</h2>
           <ul className="space-y-2.5 text-sm">
-            <li><Link to="/sign-in" className="nav-link">{t("nav.signIn")}</Link></li>
-            <li><Link to="/sign-up" className="nav-link">{t("footer.signUp")}</Link></li>
-            <li><Link to="/products" className="nav-link">{t("footer.products")}</Link></li>
-            <li><Link to="/about" className="nav-link">{t("footer.about")}</Link></li>
-            <li><Link to="/contact" className="nav-link">{t("footer.contact")}</Link></li>
-            <li><Link to="/privacy" className="nav-link">{t("footer.privacy")}</Link></li>
-            <li><Link to="/refunds" className="nav-link">{t("footer.refunds")}</Link></li>
+            <li>
+              <Link to="/sign-in" className="nav-link">
+                {t("nav.signIn")}
+              </Link>
+            </li>
+            <li>
+              <Link to="/sign-up" className="nav-link">
+                {t("footer.signUp")}
+              </Link>
+            </li>
+            <li>
+              <Link to="/products" className="nav-link">
+                {t("footer.products")}
+              </Link>
+            </li>
+            <li>
+              <Link to="/about" className="nav-link">
+                {t("footer.about")}
+              </Link>
+            </li>
+            <li>
+              <Link to="/contact" className="nav-link">
+                {t("footer.contact")}
+              </Link>
+            </li>
+            <li>
+              <Link to="/privacy" className="nav-link">
+                {t("footer.privacy")}
+              </Link>
+            </li>
+            <li>
+              <Link to="/refunds" className="nav-link">
+                {t("footer.refunds")}
+              </Link>
+            </li>
           </ul>
         </div>
       </div>
       <div className="border-t border-border">
-        <p className="mx-auto max-w-6xl px-5 py-5 text-xs text-muted-foreground">{t("footer.note")}</p>
+        <p className="mx-auto max-w-6xl px-5 py-5 text-xs text-muted-foreground">
+          {t("footer.note")}
+        </p>
       </div>
     </footer>
   );

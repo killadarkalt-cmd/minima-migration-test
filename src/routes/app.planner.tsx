@@ -1,5 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { addDays, addMonths, addWeeks, endOfWeek, isSameMonth, subDays, subMonths, subWeeks } from "date-fns";
+import {
+  addDays,
+  addMonths,
+  addWeeks,
+  endOfWeek,
+  isSameMonth,
+  subDays,
+  subMonths,
+  subWeeks,
+} from "date-fns";
 import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import { useState } from "react";
 
@@ -23,9 +32,16 @@ export const Route = createFileRoute("/app/planner")({
   head: () => ({
     meta: [
       { title: "Planner — MINIMA" },
-      { name: "description", content: "Weekly, daily and monthly planner views with editable schedule entries and tasks." },
+      {
+        name: "description",
+        content:
+          "Weekly, daily and monthly planner views with editable schedule entries and tasks.",
+      },
       { property: "og:title", content: "Planner — MINIMA" },
-      { property: "og:description", content: "Weekly, daily and monthly views in the MINIMA demo planner." },
+      {
+        property: "og:description",
+        content: "Weekly, daily and monthly views in the MINIMA demo planner.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -40,7 +56,9 @@ function PlannerPage() {
   const [cursor, setCursor] = useState(() => new Date());
   const [draft, setDraft] = useState<EntryDraft | null>(null);
 
-  const layout = canUse(state.plan, "customLayout") ? state.personalization.layout : { showWeekend: true, density: "comfortable" as const };
+  const layout = canUse(state.plan, "customLayout")
+    ? state.personalization.layout
+    : { showWeekend: true, density: "comfortable" as const };
   const start = weekStart(cursor);
   const weekDays = Array.from({ length: layout.showWeekend ? 7 : 5 }, (_, i) => addDays(start, i));
 
@@ -62,7 +80,10 @@ function PlannerPage() {
           })();
 
   const cursorIso = toISODate(cursor);
-  const sideTasks = view === "day" ? state.tasks.filter((x) => x.due === cursorIso) : state.tasks.filter((x) => !x.done);
+  const sideTasks =
+    view === "day"
+      ? state.tasks.filter((x) => x.due === cursorIso)
+      : state.tasks.filter((x) => !x.done);
 
   return (
     <>
@@ -80,20 +101,43 @@ function PlannerPage() {
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <Tabs value={view} onValueChange={(v) => setView(v as PlannerView)}>
           <TabsList aria-label={t("planner.views")} className="h-10 bg-card/80 shadow-paper">
-            <TabsTrigger value="week" className="px-4">{t("planner.week")}</TabsTrigger>
-            <TabsTrigger value="day" className="px-4">{t("planner.day")}</TabsTrigger>
-            <TabsTrigger value="month" className="px-4">{t("planner.month")}</TabsTrigger>
+            <TabsTrigger value="week" className="px-4">
+              {t("planner.week")}
+            </TabsTrigger>
+            <TabsTrigger value="day" className="px-4">
+              {t("planner.day")}
+            </TabsTrigger>
+            <TabsTrigger value="month" className="px-4">
+              {t("planner.month")}
+            </TabsTrigger>
           </TabsList>
         </Tabs>
-        <div className="flex items-center gap-2">
-          <Button variant="paper" size="icon" onClick={() => step(-1)} aria-label={t("planner.prev")}>
+        <div className="grid w-full min-w-0 grid-cols-[auto_auto_auto_minmax(0,1fr)] items-center gap-2 sm:w-auto">
+          <Button
+            variant="paper"
+            size="icon"
+            onClick={() => step(-1)}
+            aria-label={t("planner.prev")}
+          >
             <ChevronLeft className="rtl:rotate-180" />
           </Button>
-          <Button variant="paper" onClick={() => setCursor(new Date())}>{t("planner.today")}</Button>
-          <Button variant="paper" size="icon" onClick={() => step(1)} aria-label={t("planner.next")}>
+          <Button variant="paper" onClick={() => setCursor(new Date())}>
+            {t("planner.today")}
+          </Button>
+          <Button
+            variant="paper"
+            size="icon"
+            onClick={() => step(1)}
+            aria-label={t("planner.next")}
+          >
             <ChevronRight className="rtl:rotate-180" />
           </Button>
-          <p className="ms-2 min-w-0 font-display text-lg md:text-xl" aria-live="polite">{rangeLabel}</p>
+          <p
+            className="col-span-4 min-w-0 font-display text-lg sm:col-span-1 sm:ms-2 md:text-xl"
+            aria-live="polite"
+          >
+            {rangeLabel}
+          </p>
         </div>
       </div>
 

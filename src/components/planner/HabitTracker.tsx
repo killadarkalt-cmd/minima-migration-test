@@ -29,15 +29,30 @@ export function HabitTracker({ editable = true }: { editable?: boolean }) {
       {state.habits.length === 0 ? (
         <p className="py-4 text-center text-sm text-muted-foreground">{t("habits.empty")}</p>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[440px] border-separate border-spacing-y-1 text-sm">
+        <div
+          className="overflow-x-auto pb-1"
+          tabIndex={0}
+          role="region"
+          aria-label={t("habits.title")}
+        >
+          <table className="w-full min-w-[400px] border-separate border-spacing-y-1 text-sm">
             <thead>
               <tr>
-                <th scope="col" className="pb-2 text-start text-xs font-medium text-muted-foreground">
+                <th
+                  scope="col"
+                  className="pb-2 text-start text-xs font-medium text-muted-foreground"
+                >
                   {t("habits.name")}
                 </th>
                 {days.map((d) => (
-                  <th key={d.toISOString()} scope="col" className={cn("pb-2 text-center text-xs font-medium", isToday(d) ? "text-primary" : "text-muted-foreground")}>
+                  <th
+                    key={d.toISOString()}
+                    scope="col"
+                    className={cn(
+                      "pb-2 text-center text-xs font-medium",
+                      isToday(d) ? "text-primary" : "text-muted-foreground",
+                    )}
+                  >
                     {formatDate(d, { weekday: "narrow" })}
                   </th>
                 ))}
@@ -50,9 +65,12 @@ export function HabitTracker({ editable = true }: { editable?: boolean }) {
                 return (
                   <tr key={habit.id} className="group">
                     <th scope="row" className="py-1 pe-3 text-start font-normal">
-                      <span className="block truncate">{habit.name}</span>
+                      <span className="block max-w-36 truncate">{habit.name}</span>
                       <span className="inline-flex items-center gap-1 text-[0.7rem] text-muted-foreground">
-                        <Flame className={cn("size-3", streak > 0 && "text-primary")} aria-hidden="true" />
+                        <Flame
+                          className={cn("size-3", streak > 0 && "text-primary")}
+                          aria-hidden="true"
+                        />
                         {t("habits.streak", { n: streak })}
                       </span>
                     </th>
@@ -67,10 +85,14 @@ export function HabitTracker({ editable = true }: { editable?: boolean }) {
                             disabled={future}
                             aria-pressed={done}
                             aria-label={`${habit.name} — ${formatDate(d, { weekday: "long" })}`}
-                            onClick={() => dispatch({ type: "habit/toggle", id: habit.id, date: iso })}
+                            onClick={() =>
+                              dispatch({ type: "habit/toggle", id: habit.id, date: iso })
+                            }
                             className={cn(
                               "mx-auto grid size-8 place-items-center rounded-full border transition-all duration-200",
-                              done ? "scale-100 border-primary bg-primary text-primary-foreground" : "border-dashed border-input hover:border-primary hover:bg-accent/60",
+                              done
+                                ? "scale-100 border-primary bg-primary text-primary-foreground"
+                                : "border-dashed border-input hover:border-primary hover:bg-accent/60",
                               future && "cursor-not-allowed opacity-40",
                               isToday(d) && !done && "border-solid border-primary/60",
                             )}
@@ -105,7 +127,13 @@ export function HabitTracker({ editable = true }: { editable?: boolean }) {
       )}
       {editable ? (
         <form onSubmit={add} className="flex gap-2">
-          <Input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("habits.addPh")} aria-label={t("habits.addPh")} className="h-10 bg-paper" />
+          <Input
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder={t("habits.addPh")}
+            aria-label={t("habits.addPh")}
+            className="h-10 bg-paper"
+          />
           <Button type="submit" className="h-10" disabled={!name.trim()}>
             <Plus aria-hidden="true" />
             <span className="max-sm:sr-only">{t("habits.add")}</span>

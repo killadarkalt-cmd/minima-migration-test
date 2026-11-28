@@ -4,10 +4,23 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { PRIORITIES } from "@/lib/catalog";
 import { useI18n } from "@/lib/i18n";
 import { newId, parseDate, toISODate } from "@/lib/planner-logic";
@@ -30,7 +43,11 @@ export function PriorityPill({ priority }: { priority: Priority }) {
   const { t } = useI18n();
   const p = PRIORITIES.find((x) => x.id === priority);
   if (!p) return null;
-  return <span className={cn("rounded-full px-2 py-0.5 text-[0.65rem] font-medium", p.className)}>{t(p.label)}</span>;
+  return (
+    <span className={cn("rounded-full px-2 py-0.5 text-[0.65rem] font-medium", p.className)}>
+      {t(p.label)}
+    </span>
+  );
 }
 
 export function TaskAddForm({ defaultDue = null }: { defaultDue?: string | null }) {
@@ -43,15 +60,30 @@ export function TaskAddForm({ defaultDue = null }: { defaultDue?: string | null 
   function add(e: FormEvent) {
     e.preventDefault();
     if (!title.trim()) return;
-    dispatch({ type: "task/save", task: { id: newId("t"), title: title.trim(), done: false, priority, due: due || null } });
+    dispatch({
+      type: "task/save",
+      task: { id: newId("t"), title: title.trim(), done: false, priority, due: due || null },
+    });
     setTitle("");
   }
 
   return (
-    <form onSubmit={add} className="flex flex-wrap gap-2">
-      <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("tasks.addPh")} aria-label={t("tasks.addPh")} className="h-10 min-w-0 flex-[1_1_12rem] bg-paper" />
+    <form
+      onSubmit={add}
+      className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] gap-2 sm:flex sm:flex-wrap"
+    >
+      <Input
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+        placeholder={t("tasks.addPh")}
+        aria-label={t("tasks.addPh")}
+        className="col-span-2 h-11 min-w-0 flex-[1_1_12rem] bg-paper sm:h-10"
+      />
       <Select value={priority} onValueChange={(v) => setPriority(v as Priority)}>
-        <SelectTrigger className="h-10 w-[7.5rem] bg-paper" aria-label={t("tasks.priority")}>
+        <SelectTrigger
+          className="col-span-2 h-11 w-full min-w-0 bg-paper sm:h-10 sm:w-[7.5rem]"
+          aria-label={t("tasks.priority")}
+        >
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -62,8 +94,19 @@ export function TaskAddForm({ defaultDue = null }: { defaultDue?: string | null 
           ))}
         </SelectContent>
       </Select>
-      <Input type="date" value={due} onChange={(e) => setDue(e.target.value)} aria-label={t("tasks.due")} className="h-10 w-[9.5rem] bg-paper" />
-      <Button type="submit" className="h-10" disabled={!title.trim()}>
+      <Input
+        type="date"
+        value={due}
+        onChange={(e) => setDue(e.target.value)}
+        aria-label={t("tasks.due")}
+        className="h-11 w-full min-w-0 bg-paper sm:h-10 sm:w-[9.5rem]"
+      />
+      <Button
+        type="submit"
+        aria-label={t("tasks.add")}
+        className="h-11 shrink-0 sm:h-10"
+        disabled={!title.trim()}
+      >
         <Plus aria-hidden="true" />
         <span className="max-sm:sr-only">{t("tasks.add")}</span>
       </Button>
@@ -77,7 +120,8 @@ export function TaskList({ tasks, compact = false }: { tasks: Task[]; compact?: 
   const [editing, setEditing] = useState<Task | null>(null);
   const todayIso = toISODate(new Date());
 
-  if (tasks.length === 0) return <p className="py-6 text-center text-sm text-muted-foreground">{t("tasks.empty")}</p>;
+  if (tasks.length === 0)
+    return <p className="py-6 text-center text-sm text-muted-foreground">{t("tasks.empty")}</p>;
 
   return (
     <>
@@ -85,7 +129,10 @@ export function TaskList({ tasks, compact = false }: { tasks: Task[]; compact?: 
         {sortTasks(tasks).map((task) => {
           const overdue = !task.done && task.due !== null && task.due < todayIso;
           return (
-            <li key={task.id} className="group flex items-center gap-3 py-2.5">
+            <li
+              key={task.id}
+              className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 py-2.5 sm:flex sm:gap-3"
+            >
               <Checkbox
                 id={`task-${task.id}`}
                 checked={task.done}
@@ -93,16 +140,40 @@ export function TaskList({ tasks, compact = false }: { tasks: Task[]; compact?: 
                 className="size-[1.1rem] rounded-[5px] transition-transform data-[state=checked]:scale-105"
               />
               <label htmlFor={`task-${task.id}`} className="min-w-0 flex-1 cursor-pointer">
-                <span className={cn("block truncate text-sm transition-colors", task.done && "text-muted-foreground line-through decoration-primary/50")}>{task.title}</span>
+                <span
+                  className={cn(
+                    "block truncate text-sm transition-colors",
+                    task.done && "text-muted-foreground line-through decoration-primary/50",
+                  )}
+                >
+                  {task.title}
+                </span>
                 {task.due && !compact ? (
-                  <span className={cn("text-[0.7rem]", overdue ? "font-medium text-destructive" : "text-muted-foreground")}>
-                    {formatDate(parseDate(task.due), { weekday: "short", day: "numeric", month: "short" })}
+                  <span
+                    className={cn(
+                      "text-[0.7rem]",
+                      overdue ? "font-medium text-destructive" : "text-muted-foreground",
+                    )}
+                  >
+                    {formatDate(parseDate(task.due), {
+                      weekday: "short",
+                      day: "numeric",
+                      month: "short",
+                    })}
                   </span>
                 ) : null}
               </label>
-              <PriorityPill priority={task.priority} />
-              <div className="flex opacity-100 transition-opacity md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100">
-                <Button variant="ghost" size="icon" className="size-8" aria-label={`${t("tasks.edit")}: ${task.title}`} onClick={() => setEditing(task)}>
+              <div className="col-start-2 row-start-2 sm:row-auto">
+                <PriorityPill priority={task.priority} />
+              </div>
+              <div className="col-start-3 row-span-2 row-start-1 flex shrink-0 opacity-100 transition-opacity md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="size-8"
+                  aria-label={`${t("tasks.edit")}: ${task.title}`}
+                  onClick={() => setEditing(task)}
+                >
                   <Pencil />
                 </Button>
                 <Button
@@ -152,12 +223,19 @@ function TaskDialog({ task, onClose }: { task: Task | null; onClose: () => void 
           <form onSubmit={save} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="task-title">{t("entry.title")}</Label>
-              <Input id="task-title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
+              <Input
+                id="task-title"
+                value={form.title}
+                onChange={(e) => setForm({ ...form, title: e.target.value })}
+              />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-2">
                 <Label>{t("tasks.priority")}</Label>
-                <Select value={form.priority} onValueChange={(v) => setForm({ ...form, priority: v as Priority })}>
+                <Select
+                  value={form.priority}
+                  onValueChange={(v) => setForm({ ...form, priority: v as Priority })}
+                >
                   <SelectTrigger aria-label={t("tasks.priority")}>
                     <SelectValue />
                   </SelectTrigger>
@@ -172,7 +250,12 @@ function TaskDialog({ task, onClose }: { task: Task | null; onClose: () => void 
               </div>
               <div className="space-y-2">
                 <Label htmlFor="task-due">{t("tasks.due")}</Label>
-                <Input id="task-due" type="date" value={form.due ?? ""} onChange={(e) => setForm({ ...form, due: e.target.value || null })} />
+                <Input
+                  id="task-due"
+                  type="date"
+                  value={form.due ?? ""}
+                  onChange={(e) => setForm({ ...form, due: e.target.value || null })}
+                />
               </div>
             </div>
             <DialogFooter className="gap-2">

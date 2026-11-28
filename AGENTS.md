@@ -9,6 +9,7 @@
 - Session-only uploads (custom stickers) carry `customSrc` and are stripped by `serializeState` so they are never persisted.
 
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -37,6 +38,9 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
-- Public plan features, availability and monthly numeric prices use `src/lib/catalog-products.ts`; comparison and product pages reuse it so catalogue status stays consistent.
+- Public plan features, availability and monthly/annual numeric prices use `src/lib/catalog-products.ts`; comparison and product pages reuse it so catalogue status stays consistent.
+
+- Public price displays use PlanPrices/PriceText and checkout search uses checkoutSelection; shared validation and formatting prevent pricing drift without enabling purchases.

@@ -15,7 +15,8 @@ export const en = {
   "prototype.label": "Prototype",
 
   "footer.tagline": "A calm, paper-inspired planner for students.",
-  "footer.note": "Migration test build — a rebuild for review, separate from the original MINIMA project.",
+  "footer.note":
+    "Migration test build — a rebuild for review, separate from the original MINIMA project.",
   "footer.product": "Product",
   "footer.account": "Account",
   "footer.planner": "Planner",
@@ -27,7 +28,8 @@ export const en = {
   "hero.eyebrow": "Student planner · MINIMA CLEAR family",
   "hero.title1": "Plan better.",
   "hero.title2": "Live better.",
-  "hero.sub": "A quiet, paper-inspired planner for students. Weekly schedules, priorities, notes and habits — on one calm page, on screen or printed.",
+  "hero.sub":
+    "A quiet, paper-inspired planner for students. Weekly schedules, priorities, notes and habits — on one calm page, on screen or printed.",
   "hero.ctaPrimary": "Open your planner",
   "hero.ctaSecondary": "Compare plans",
   "hero.note": "Free Starter account — your planner is private to you.",
@@ -66,13 +68,16 @@ export const en = {
 
   "split.eyebrow": "Printable",
   "split.title": "Print the week you planned.",
-  "split.body": "The printable planner reads the same schedule, tasks and notes as the digital one — so paper and screen never drift apart.",
+  "split.body":
+    "The printable planner reads the same schedule, tasks and notes as the digital one — so paper and screen never drift apart.",
   "split.cta": "See the printable",
 
   "plans.eyebrow": "Plans",
   "plans.title": "Start free. Explore the concepts.",
-  "plans.sub": "Starter is available free. CLEAR is a demo-preview concept; PLUS, PRO and MAX are coming soon. No paid plan is available to buy.",
-  "plans.noPricing": "Approved monthly prices in EGP are informational only. Paid subscriptions are not launched; annual plans are not offered yet.",
+  "plans.sub":
+    "Starter is available free. CLEAR is a demo-preview concept; PLUS, PRO and MAX are coming soon. No paid plan is available to buy.",
+  "plans.noPricing":
+    "Monthly and annual EGP prices are informational only. Paid subscriptions are not launched. MAX annual promotion: 2,500 EGP; regular annual reference: 3,588 EGP. No end date is announced.",
   "plans.tableFeature": "Feature",
   "plans.included": "Included",
   "plans.notIncluded": "Not included",
@@ -88,7 +93,8 @@ export const en = {
   "plan.plus.price": "99 EGP / month",
   "plan.pro.price": "199 EGP / month",
   "plan.max.price": "299 EGP / month",
-  "plan.clear.desc": "Implemented customisation capabilities in the demo preview only — not a purchasable subscription.",
+  "plan.clear.desc":
+    "Implemented customisation capabilities in the demo preview only — not a purchasable subscription.",
   "plan.clear.badge": "Concept / preview · not for sale",
   "plan.clear.cta": "View informational preview",
   "feat.core": "Core digital planner",
@@ -109,20 +115,26 @@ export const en = {
   "faq.eyebrow": "FAQ",
   "faq.title": "Questions, answered",
   "faq.q1": "Is this the live MINIMA app?",
-  "faq.a1": "No. This is a migration-test rebuild created for review. It doesn't import, replace or change the original MINIMA project.",
+  "faq.a1":
+    "No. This is a migration-test rebuild created for review. It doesn't import, replace or change the original MINIMA project.",
   "faq.q2": "Where is my planner data saved?",
-  "faq.a2": "In your account, privately. Only you can read or change it once you're signed in, on any device.",
+  "faq.a2":
+    "In your account, privately. Only you can read or change it once you're signed in, on any device.",
   "faq.q3": "Can I print my planner?",
-  "faq.a3": "Yes. The printable page uses the same schedule, tasks and notes as the digital planner and is laid out for A4 landscape.",
+  "faq.a3":
+    "Yes. The printable page uses the same schedule, tasks and notes as the digital planner and is laid out for A4 landscape.",
   "faq.q4": "What is MINIMA CLEAR?",
-  "faq.a4": "CLEAR is a concept, not a launched paid plan. Its 49 EGP monthly price is informational only. You can explore implemented customisation with the demo-preview switch in the planner; you cannot buy a subscription.",
+  "faq.a4":
+    "CLEAR is a concept, not a launched paid plan. Its 49 EGP monthly price is informational only. You can explore implemented customisation with the demo-preview switch in the planner; you cannot buy a subscription.",
   "faq.q5": "Does MINIMA work in Arabic?",
-  "faq.a5": "Yes. Switch to العربية at any time and the whole interface flips to a right-to-left layout.",
+  "faq.a5":
+    "Yes. Switch to العربية at any time and the whole interface flips to a right-to-left layout.",
 
   "cta.title": "A calmer week starts with one page.",
   "cta.button": "Open the planner",
 
-  "auth.notice": "Accounts aren't connected yet. These screens are a design preview — nothing you enter is sent or stored.",
+  "auth.notice":
+    "Accounts aren't connected yet. These screens are a design preview — nothing you enter is sent or stored.",
   "auth.signIn.title": "Welcome back",
   "auth.signIn.sub": "Sign in to your MINIMA planner.",
   "auth.signIn.submit": "Sign in",
@@ -143,9 +155,12 @@ export const en = {
   "auth.reset.submit": "Send reset link",
   "auth.backToSignIn": "Back to sign in",
   "auth.result.title": "Authentication isn't connected",
-  "auth.result.signIn": "You weren't signed in — no account system is set up for this prototype yet.",
-  "auth.result.signUp": "No account was created — no account system is set up for this prototype yet.",
-  "auth.result.reset": "No email was sent — email and accounts aren't set up for this prototype yet.",
+  "auth.result.signIn":
+    "You weren't signed in — no account system is set up for this prototype yet.",
+  "auth.result.signUp":
+    "No account was created — no account system is set up for this prototype yet.",
+  "auth.result.reset":
+    "No email was sent — email and accounts aren't set up for this prototype yet.",
   "auth.result.demo": "Open the demo planner instead",
   "auth.err.email": "Enter a valid email address",
   "auth.err.password": "Use at least 8 characters",
@@ -154,13 +169,14 @@ export const en = {
   "auth.side.quote": "Small plans, kept gently, become a good semester.",
 
   "checkout.banner.title": "Payments are not enabled",
-  "checkout.banner.body": "This page is an informational preview only. Payments are not enabled. No personal or payment details are collected, and no payment or order can be submitted. CLEAR is not available to purchase.",
+  "checkout.banner.body":
+    "This page is an informational preview only. Payments are not enabled. No personal or payment details are collected, and no payment or order can be submitted. Paid plans are not available to purchase.",
   "checkout.title": "Plan preview",
   "checkout.summary": "Informational plan summary",
   "checkout.cycle": "Billing cycle",
   "checkout.monthly": "Monthly",
   "checkout.yearly": "Yearly",
-  "checkout.price": "Monthly price · informational only",
+  "checkout.price": "Selected price · informational only",
   "checkout.tba": "To be announced",
   "checkout.total": "Total",
   "checkout.details": "Your details",
@@ -315,7 +331,8 @@ export const en = {
   "pers.showWeekend": "Show weekends in week view",
   "pers.compact": "Compact time slots",
   "pers.locked": "CLEAR",
-  "pers.lockedHint": "Part of the MINIMA CLEAR concept. Switch the demo preview to CLEAR to try it.",
+  "pers.lockedHint":
+    "Part of the MINIMA CLEAR concept. Switch the demo preview to CLEAR to try it.",
   "pers.applied": "Look updated",
   "pers.seePlans": "See plans",
   "pers.apply.saved": "Apply",
@@ -343,9 +360,11 @@ export const en = {
   "st.rotation": "Rotation",
   "st.remove": "Remove",
   "st.clear": "Clear board",
-  "st.selectHint": "Select a sticker to adjust it. Keyboard: arrows move, + / − resize, [ and ] rotate, Delete removes.",
+  "st.selectHint":
+    "Select a sticker to adjust it. Keyboard: arrows move, + / − resize, [ and ] rotate, Delete removes.",
   "st.upload": "Your stickers",
-  "st.uploadNote": "Uploads stay in this tab only — they aren't sent anywhere or saved, and disappear on refresh. Secure storage isn't configured yet.",
+  "st.uploadNote":
+    "Uploads stay in this tab only — they aren't sent anywhere or saved, and disappear on refresh. Secure storage isn't configured yet.",
   "st.uploadButton": "Choose image",
   "st.uploadErr": "Use a PNG, JPG or WebP image under 2 MB.",
   "st.custom": "Custom sticker",
@@ -377,13 +396,15 @@ export const en = {
   "print.habits": "Habits",
   "print.weekOf": "Week of {date}",
   "print.free": "—",
-  "print.tip": "Tip: choose landscape and turn off browser headers and footers in the print dialog.",
+  "print.tip":
+    "Tip: choose landscape and turn off browser headers and footers in the print dialog.",
   "sync.saved": "Saved to your account",
   "sync.saving": "Saving…",
   "sync.error": "Not saved",
   "sync.conflictShort": "Changed elsewhere",
   "sync.signOutUnsaved": "Some changes couldn't be saved yet. Sign out anyway and lose them?",
-  "sync.conflictBody": "Your planner was changed on another device. Load the latest version, or keep this one and replace it.",
+  "sync.conflictBody":
+    "Your planner was changed on another device. Load the latest version, or keep this one and replace it.",
   "sync.errorBody": "Your latest changes aren't saved yet. Check your connection and try again.",
   "sync.retry": "Try again",
   "sync.loadLatest": "Load latest",
@@ -400,7 +421,8 @@ export const en = {
   "auth.err.generic": "Something went wrong. Please try again.",
   "auth.err.invalid": "That email and password don't match an account.",
   "auth.err.unconfirmed": "Please confirm your email first — check your inbox for the link.",
-  "auth.err.weak": "Choose a stronger password — this one is too weak or has appeared in a data leak.",
+  "auth.err.weak":
+    "Choose a stronger password — this one is too weak or has appeared in a data leak.",
   "auth.err.exists": "An account with this email already exists. Try signing in.",
   "auth.err.rate": "Too many attempts. Please wait a few minutes and try again.",
   "auth.err.same": "Choose a password different from your current one.",
@@ -417,7 +439,8 @@ export const en = {
   "auth.signUp.pending": "Creating account…",
   "auth.signUp.failed": "Couldn't create your account",
   "auth.signUp.checkTitle": "Check your inbox",
-  "auth.signUp.checkBody": "If {email} can be registered, we've sent a confirmation link. Open it to activate your account, then sign in.",
+  "auth.signUp.checkBody":
+    "If {email} can be registered, we've sent a confirmation link. Open it to activate your account, then sign in.",
   "auth.reset.pending": "Sending…",
   "auth.reset.failed": "Couldn't send the link",
   "auth.reset.sentTitle": "Check your inbox",
@@ -442,15 +465,19 @@ export const en = {
   "footer.contact": "Contact us",
   "footer.products": "Products & plans",
   "owner.missing": "To be supplied by the owner",
-  "owner.missingNote": "Fields marked “To be supplied by the owner” are placeholders. They must be completed before this site is published or submitted for payment review.",
+  "owner.missingNote":
+    "Fields marked “To be supplied by the owner” are placeholders. They must be completed before this site is published or submitted for payment review.",
   "legal.updated": "Effective date",
   "legal.toc": "On this page",
   "legal.draft": "Draft policy — pending owner and local legal review",
   "cat.eyebrow": "Products",
   "cat.title": "MINIMA product catalogue",
-  "cat.sub": "Five monthly tiers: Starter is free, CLEAR is a concept preview, and PLUS, PRO and MAX are coming soon. No paid subscriptions are for sale.",
-  "cat.starter.long": "A free student planner with week, day and month views, tasks with priorities and deadlines, notes, habits, a basic printable planner, limited themes and built-in stickers.",
-  "cat.clear.long": "Concept / demo preview only, not available to purchase. Implemented preview capabilities include solid themes and gradient presets, custom gradients, session-only custom sticker previews, compact / roomy layouts and saved themes. The monthly price is informational, not an offer to subscribe.",
+  "cat.sub":
+    "Five tiers with informational monthly and annual pricing: Starter is free, CLEAR is a concept preview, and PLUS, PRO and MAX are coming soon. No paid subscriptions are for sale.",
+  "cat.starter.long":
+    "A free student planner with week, day and month views, tasks with priorities and deadlines, notes, habits, a basic printable planner, limited themes and built-in stickers.",
+  "cat.clear.long":
+    "Concept / demo preview only, not available to purchase. Implemented preview capabilities include solid themes and gradient presets, custom gradients, session-only custom sticker previews, compact / roomy layouts and saved themes. Prices are informational, not an offer to subscribe.",
   "cat.type": "Type",
   "cat.typeValue": "Digital student planner",
   "cat.delivery": "Delivery",
@@ -458,12 +485,13 @@ export const en = {
   "cat.priceMonthly": "Monthly price · informational",
   "cat.priceYearly": "Yearly price",
   "cat.free": "Free",
-  "cat.priceMissing": "Annual plans are not offered yet",
+  "cat.priceMissing": "Not applicable",
   "cat.choose": "Choose",
   "cat.start": "Start free",
   "cat.features": "What's included",
   "checkout.pending.title": "Online payment pending Paymob approval",
-  "checkout.pending.body": "Card payment through Paymob is not enabled yet. It will be switched on only after merchant approval and secure configuration. You cannot be charged on this page.",
+  "checkout.pending.body":
+    "Card payment through Paymob is not enabled yet. It will be switched on only after merchant approval and secure configuration. You cannot be charged on this page.",
   "checkout.selected": "Selected plan",
   "checkout.change": "Change plan",
   "checkout.free.title": "Starter is free",
@@ -472,7 +500,8 @@ export const en = {
   "checkout.and": "and",
   "checkout.currency": "Currency",
   "checkout.submitPending": "Payment pending Paymob approval",
-  "checkout.cardOnPaymob": "Card details will be entered on Paymob's secure page. MINIMA never sees or stores card numbers.",
+  "checkout.cardOnPaymob":
+    "Card details will be entered on Paymob's secure page. MINIMA never sees or stores card numbers.",
   "contact.title": "Contact us",
   "contact.sub": "Questions about MINIMA or your planner? Use these contact channels.",
   "contact.email": "Email",
@@ -482,13 +511,19 @@ export const en = {
   "contact.legalName": "Registered business name",
   "contact.reg": "Commercial registration no.",
   "contact.tax": "Tax registration no.",
-  "contact.formNote": "This page has no contact form. Email and phone links open your email or calling app; social links open the relevant service.",
+  "contact.formNote":
+    "This page has no contact form. Email and phone links open your email or calling app; social links open the relevant service.",
   "plan.plus.name": "MINIMA PLUS",
   "plan.pro.name": "MINIMA PRO",
   "plan.max.name": "MINIMA MAX",
-  "cat.soon.long": "Coming soon. Features have not been announced; this tier is not available to buy. The monthly price is informational only.",
+  "cat.soon.long":
+    "Coming soon — not implemented or available to buy. Planned feature details are pending owner confirmation; no additional capabilities are currently available. Prices are informational only.",
+  "cat.promo": "Limited-time annual promotion",
+  "cat.regularAnnual": "Regular annual reference",
+  "cat.planned": "Planned features · not available yet",
   "cat.previewFeatures": "Implemented in demo preview only",
-  "legal.reviewNote": "This draft describes the current site, not final legal terms. The owner and a local legal adviser must review it before publication. No effective date has been set.",
+  "legal.reviewNote":
+    "This draft describes the current site, not final legal terms. The owner and a local legal adviser must review it before publication. No effective date has been set.",
   "contact.social": "Instagram · TikTok",
 };
 
@@ -523,7 +558,8 @@ export const ar: Record<DictKey, string> = {
   "hero.eyebrow": "مخطِّط للطلاب · من عائلة MINIMA CLEAR",
   "hero.title1": "خطّط أفضل.",
   "hero.title2": "عِش أفضل.",
-  "hero.sub": "مخطِّط هادئ مستوحى من الورق للطلاب. جداول أسبوعية وأولويات وملاحظات وعادات — في صفحة واحدة هادئة، على الشاشة أو مطبوعة.",
+  "hero.sub":
+    "مخطِّط هادئ مستوحى من الورق للطلاب. جداول أسبوعية وأولويات وملاحظات وعادات — في صفحة واحدة هادئة، على الشاشة أو مطبوعة.",
   "hero.ctaPrimary": "افتح مخطِّطك",
   "hero.ctaSecondary": "قارن الباقات",
   "hero.note": "حساب Starter مجاني — مخطِّطك خاص بك وحدك.",
@@ -562,13 +598,16 @@ export const ar: Record<DictKey, string> = {
 
   "split.eyebrow": "للطباعة",
   "split.title": "اطبع الأسبوع الذي خطّطت له.",
-  "split.body": "يقرأ المخطِّط المطبوع الجدول والمهام والملاحظات نفسها في المخطِّط الرقمي — فلا يختلف الورق عن الشاشة أبدًا.",
+  "split.body":
+    "يقرأ المخطِّط المطبوع الجدول والمهام والملاحظات نفسها في المخطِّط الرقمي — فلا يختلف الورق عن الشاشة أبدًا.",
   "split.cta": "شاهد النسخة المطبوعة",
 
   "plans.eyebrow": "الباقات",
   "plans.title": "ابدأ مجانًا. اكتشف الباقات المفاهيمية.",
-  "plans.sub": "Starter متاحة مجانًا. CLEAR مفهوم بمعاينة تجريبية؛ PLUS وPRO وMAX قريبًا. لا توجد باقة مدفوعة متاحة للشراء.",
-  "plans.noPricing": "الأسعار الشهرية المعتمدة بالجنيه المصري للمعلومات فقط. لم تُطلق الاشتراكات المدفوعة، والباقات السنوية غير متاحة بعد.",
+  "plans.sub":
+    "Starter متاحة مجانًا. CLEAR مفهوم بمعاينة تجريبية؛ PLUS وPRO وMAX قريبًا. لا توجد باقة مدفوعة متاحة للشراء.",
+  "plans.noPricing":
+    "الأسعار الشهرية والسنوية بالجنيه المصري للمعلومات فقط. لم تُطلق الاشتراكات المدفوعة. العرض السنوي لـ MAX: ٢٬٥٠٠ جنيه؛ السعر السنوي المرجعي المعتاد: ٣٬٥٨٨ جنيه. لم يُعلن تاريخ انتهاء.",
   "plans.tableFeature": "الميزة",
   "plans.included": "متضمَّنة",
   "plans.notIncluded": "غير متضمَّنة",
@@ -584,7 +623,8 @@ export const ar: Record<DictKey, string> = {
   "plan.plus.price": "99 جنيه / شهريًا",
   "plan.pro.price": "199 جنيه / شهريًا",
   "plan.max.price": "299 جنيه / شهريًا",
-  "plan.clear.desc": "إمكانات تخصيص مطبّقة في المعاينة التجريبية فقط — ليست اشتراكًا متاحًا للشراء.",
+  "plan.clear.desc":
+    "إمكانات تخصيص مطبّقة في المعاينة التجريبية فقط — ليست اشتراكًا متاحًا للشراء.",
   "plan.clear.badge": "مفهوم / معاينة · غير متاحة للبيع",
   "plan.clear.cta": "عرض المعاينة المعلوماتية",
   "feat.core": "المخطِّط الرقمي الأساسي",
@@ -605,20 +645,24 @@ export const ar: Record<DictKey, string> = {
   "faq.eyebrow": "أسئلة شائعة",
   "faq.title": "إجابات لأسئلتك",
   "faq.q1": "هل هذا تطبيق MINIMA الفعلي؟",
-  "faq.a1": "لا. هذه نسخة اختبار ترحيل أُعيد بناؤها للمراجعة. لا تستورد مشروع MINIMA الأصلي ولا تستبدله ولا تغيّره.",
+  "faq.a1":
+    "لا. هذه نسخة اختبار ترحيل أُعيد بناؤها للمراجعة. لا تستورد مشروع MINIMA الأصلي ولا تستبدله ولا تغيّره.",
   "faq.q2": "أين تُحفظ بيانات مخطِّطي؟",
   "faq.a2": "في حسابك وبشكل خاص. لا يمكن لأحد غيرك قراءته أو تعديله بعد تسجيل الدخول، على أي جهاز.",
   "faq.q3": "هل يمكنني طباعة المخطِّط؟",
-  "faq.a3": "نعم. تستخدم صفحة الطباعة الجدول والمهام والملاحظات نفسها في المخطِّط الرقمي، ومنسّقة لورق A4 بالعرض.",
+  "faq.a3":
+    "نعم. تستخدم صفحة الطباعة الجدول والمهام والملاحظات نفسها في المخطِّط الرقمي، ومنسّقة لورق A4 بالعرض.",
   "faq.q4": "ما هي MINIMA CLEAR؟",
-  "faq.a4": "CLEAR مفهوم وليست باقة مدفوعة مطلقة. سعرها الشهري 49 جنيه للمعلومات فقط. يمكنك استكشاف التخصيص المطبّق عبر مفتاح المعاينة التجريبية داخل المخطِّط؛ ولا يمكنك شراء اشتراك.",
+  "faq.a4":
+    "CLEAR مفهوم وليست باقة مدفوعة مطلقة. سعرها الشهري 49 جنيه للمعلومات فقط. يمكنك استكشاف التخصيص المطبّق عبر مفتاح المعاينة التجريبية داخل المخطِّط؛ ولا يمكنك شراء اشتراك.",
   "faq.q5": "هل يعمل MINIMA بالعربية؟",
   "faq.a5": "نعم. بدّل إلى العربية في أي وقت وستنقلب الواجهة كاملة إلى اتجاه من اليمين إلى اليسار.",
 
   "cta.title": "أسبوع أهدأ يبدأ بصفحة واحدة.",
   "cta.button": "افتح المخطِّط",
 
-  "auth.notice": "الحسابات غير مرتبطة بعد. هذه الشاشات معاينة للتصميم — لا يُرسَل أو يُحفَظ أي شيء تُدخله.",
+  "auth.notice":
+    "الحسابات غير مرتبطة بعد. هذه الشاشات معاينة للتصميم — لا يُرسَل أو يُحفَظ أي شيء تُدخله.",
   "auth.signIn.title": "مرحبًا بعودتك",
   "auth.signIn.sub": "سجّل الدخول إلى مخطِّط MINIMA.",
   "auth.signIn.submit": "تسجيل الدخول",
@@ -650,13 +694,14 @@ export const ar: Record<DictKey, string> = {
   "auth.side.quote": "خطط صغيرة، تُرعى بلطف، تصنع فصلًا دراسيًا جيدًا.",
 
   "checkout.banner.title": "الدفع غير مفعّل",
-  "checkout.banner.body": "هذه الصفحة معاينة معلوماتية فقط. الدفع غير مفعّل. لا تُجمع بيانات شخصية أو بيانات دفع، ولا يمكن إرسال دفعة أو طلب. CLEAR غير متاحة للشراء.",
+  "checkout.banner.body":
+    "هذه الصفحة معاينة معلوماتية فقط. الدفع غير مفعّل. لا تُجمع بيانات شخصية أو بيانات دفع، ولا يمكن إرسال دفعة أو طلب. الباقات المدفوعة غير متاحة للشراء.",
   "checkout.title": "معاينة الباقة",
   "checkout.summary": "ملخص الباقة للمعلومات",
   "checkout.cycle": "دورة الفوترة",
   "checkout.monthly": "شهري",
   "checkout.yearly": "سنوي",
-  "checkout.price": "السعر الشهري · للمعلومات فقط",
+  "checkout.price": "السعر المختار · للمعلومات فقط",
   "checkout.tba": "يُعلَن لاحقًا",
   "checkout.total": "الإجمالي",
   "checkout.details": "بياناتك",
@@ -839,9 +884,11 @@ export const ar: Record<DictKey, string> = {
   "st.rotation": "التدوير",
   "st.remove": "إزالة",
   "st.clear": "مسح اللوحة",
-  "st.selectHint": "اختر ملصقًا لتعديله. لوحة المفاتيح: الأسهم للتحريك، + / − للحجم، [ و ] للتدوير، Delete للإزالة.",
+  "st.selectHint":
+    "اختر ملصقًا لتعديله. لوحة المفاتيح: الأسهم للتحريك، + / − للحجم، [ و ] للتدوير، Delete للإزالة.",
   "st.upload": "ملصقاتك",
-  "st.uploadNote": "تبقى الصور المرفوعة في هذه الصفحة فقط — لا تُرسل إلى أي مكان ولا تُحفظ، وتختفي عند التحديث. التخزين الآمن غير مُعدّ بعد.",
+  "st.uploadNote":
+    "تبقى الصور المرفوعة في هذه الصفحة فقط — لا تُرسل إلى أي مكان ولا تُحفظ، وتختفي عند التحديث. التخزين الآمن غير مُعدّ بعد.",
   "st.uploadButton": "اختر صورة",
   "st.uploadErr": "استخدم صورة PNG أو JPG أو WebP أصغر من ٢ ميغابايت.",
   "st.custom": "ملصق مخصّص",
@@ -879,7 +926,8 @@ export const ar: Record<DictKey, string> = {
   "sync.error": "لم يُحفَظ",
   "sync.conflictShort": "تغيّر على جهاز آخر",
   "sync.signOutUnsaved": "تعذّر حفظ بعض التغييرات بعد. هل تريد تسجيل الخروج وفقدانها؟",
-  "sync.conflictBody": "تغيّر مخطِّطك على جهاز آخر. حمّل أحدث نسخة، أو احتفظ بهذه النسخة واستبدل الأخرى.",
+  "sync.conflictBody":
+    "تغيّر مخطِّطك على جهاز آخر. حمّل أحدث نسخة، أو احتفظ بهذه النسخة واستبدل الأخرى.",
   "sync.errorBody": "لم تُحفَظ تغييراتك الأخيرة بعد. تحقّق من اتصالك وحاول مجددًا.",
   "sync.retry": "حاول مجددًا",
   "sync.loadLatest": "حمّل الأحدث",
@@ -913,7 +961,8 @@ export const ar: Record<DictKey, string> = {
   "auth.signUp.pending": "جارٍ إنشاء الحساب…",
   "auth.signUp.failed": "تعذّر إنشاء حسابك",
   "auth.signUp.checkTitle": "تحقّق من بريدك",
-  "auth.signUp.checkBody": "إذا أمكن تسجيل {email} فقد أرسلنا رابط تأكيد. افتحه لتفعيل حسابك ثم سجّل الدخول.",
+  "auth.signUp.checkBody":
+    "إذا أمكن تسجيل {email} فقد أرسلنا رابط تأكيد. افتحه لتفعيل حسابك ثم سجّل الدخول.",
   "auth.reset.pending": "جارٍ الإرسال…",
   "auth.reset.failed": "تعذّر إرسال الرابط",
   "auth.reset.sentTitle": "تحقّق من بريدك",
@@ -938,15 +987,19 @@ export const ar: Record<DictKey, string> = {
   "footer.contact": "تواصل معنا",
   "footer.products": "المنتجات والباقات",
   "owner.missing": "يُستكمل من قِبل المالك",
-  "owner.missingNote": "الحقول المعلَّمة بـ «يُستكمل من قِبل المالك» هي حقول مؤقتة، ويجب استكمالها قبل نشر الموقع أو تقديمه لمراجعة الدفع.",
+  "owner.missingNote":
+    "الحقول المعلَّمة بـ «يُستكمل من قِبل المالك» هي حقول مؤقتة، ويجب استكمالها قبل نشر الموقع أو تقديمه لمراجعة الدفع.",
   "legal.updated": "تاريخ السريان",
   "legal.toc": "في هذه الصفحة",
   "legal.draft": "مسودة سياسة — بانتظار مراجعة المالك والمراجعة القانونية المحلية",
   "cat.eyebrow": "المنتجات",
   "cat.title": "كتالوج منتجات MINIMA",
-  "cat.sub": "خمس باقات شهرية: Starter مجانية، وCLEAR معاينة مفاهيمية، وPLUS وPRO وMAX قريبًا. لا تُباع اشتراكات مدفوعة.",
-  "cat.starter.long": "مخطِّط مجاني للطلاب بعروض أسبوعية ويومية وشهرية، ومهام بأولويات ومواعيد، وملاحظات وعادات، ونسخة مطبوعة أساسية، وألوان محدودة وملصقات مدمجة.",
-  "cat.clear.long": "مفهوم / معاينة تجريبية فقط، غير متاحة للشراء. تشمل إمكانات المعاينة المطبّقة الألوان والتدرّجات الجاهزة، والتدرّجات المخصّصة، ومعاينة ملصقات خاصة للجلسة فقط، وتخطيطات مضغوطة / واسعة، وحفظ الأنماط. السعر الشهري للمعلومات وليس عرضًا للاشتراك.",
+  "cat.sub":
+    "خمس باقات بأسعار شهرية وسنوية للمعلومات: Starter مجانية، وCLEAR معاينة مفاهيمية، وPLUS وPRO وMAX قريبًا. لا تُباع اشتراكات مدفوعة.",
+  "cat.starter.long":
+    "مخطِّط مجاني للطلاب بعروض أسبوعية ويومية وشهرية، ومهام بأولويات ومواعيد، وملاحظات وعادات، ونسخة مطبوعة أساسية، وألوان محدودة وملصقات مدمجة.",
+  "cat.clear.long":
+    "مفهوم / معاينة تجريبية فقط، غير متاحة للشراء. تشمل إمكانات المعاينة المطبّقة الألوان والتدرّجات الجاهزة، والتدرّجات المخصّصة، ومعاينة ملصقات خاصة للجلسة فقط، وتخطيطات مضغوطة / واسعة، وحفظ الأنماط. الأسعار للمعلومات وليست عرضًا للاشتراك.",
   "cat.type": "النوع",
   "cat.typeValue": "مخطِّط رقمي للطلاب",
   "cat.delivery": "التسليم",
@@ -954,12 +1007,13 @@ export const ar: Record<DictKey, string> = {
   "cat.priceMonthly": "السعر الشهري · للمعلومات",
   "cat.priceYearly": "السعر السنوي",
   "cat.free": "مجانًا",
-  "cat.priceMissing": "الباقات السنوية غير متاحة بعد",
+  "cat.priceMissing": "لا ينطبق",
   "cat.choose": "اختيار",
   "cat.start": "ابدأ مجانًا",
   "cat.features": "ما تتضمّنه الباقة",
   "checkout.pending.title": "الدفع الإلكتروني بانتظار موافقة Paymob",
-  "checkout.pending.body": "الدفع بالبطاقة عبر Paymob غير مفعّل بعد، ولن يُفعَّل إلا بعد موافقة التاجر وإعداد آمن. لا يمكن خصم أي مبلغ في هذه الصفحة.",
+  "checkout.pending.body":
+    "الدفع بالبطاقة عبر Paymob غير مفعّل بعد، ولن يُفعَّل إلا بعد موافقة التاجر وإعداد آمن. لا يمكن خصم أي مبلغ في هذه الصفحة.",
   "checkout.selected": "الباقة المختارة",
   "checkout.change": "تغيير الباقة",
   "checkout.free.title": "باقة Starter مجانية",
@@ -968,7 +1022,8 @@ export const ar: Record<DictKey, string> = {
   "checkout.and": "و",
   "checkout.currency": "العملة",
   "checkout.submitPending": "الدفع بانتظار موافقة Paymob",
-  "checkout.cardOnPaymob": "تُدخَل بيانات البطاقة في صفحة Paymob الآمنة، ولا تطّلع MINIMA على أرقام البطاقات ولا تخزّنها.",
+  "checkout.cardOnPaymob":
+    "تُدخَل بيانات البطاقة في صفحة Paymob الآمنة، ولا تطّلع MINIMA على أرقام البطاقات ولا تخزّنها.",
   "contact.title": "تواصل معنا",
   "contact.sub": "لديك سؤال عن MINIMA أو مخطِّطك؟ استخدم وسائل التواصل التالية.",
   "contact.email": "البريد الإلكتروني",
@@ -978,12 +1033,18 @@ export const ar: Record<DictKey, string> = {
   "contact.legalName": "الاسم التجاري المسجَّل",
   "contact.reg": "رقم السجل التجاري",
   "contact.tax": "رقم التسجيل الضريبي",
-  "contact.formNote": "لا تحتوي هذه الصفحة على نموذج تواصل. تفتح روابط البريد والهاتف تطبيق البريد أو الاتصال؛ وتفتح الروابط الاجتماعية الخدمة المعنية.",
+  "contact.formNote":
+    "لا تحتوي هذه الصفحة على نموذج تواصل. تفتح روابط البريد والهاتف تطبيق البريد أو الاتصال؛ وتفتح الروابط الاجتماعية الخدمة المعنية.",
   "plan.plus.name": "MINIMA PLUS",
   "plan.pro.name": "MINIMA PRO",
   "plan.max.name": "MINIMA MAX",
-  "cat.soon.long": "قريبًا. لم تُعلن الميزات؛ هذه الباقة غير متاحة للشراء. السعر الشهري للمعلومات فقط.",
+  "cat.soon.long":
+    "قريبًا — لم تُطبّق هذه الباقة وليست متاحة للشراء. تفاصيل الميزات المخطّطة بانتظار تأكيد المالك؛ لا تتوفر إمكانات إضافية حاليًا. الأسعار للمعلومات فقط.",
+  "cat.promo": "عرض سنوي لفترة محدودة",
+  "cat.regularAnnual": "السعر السنوي المرجعي المعتاد",
+  "cat.planned": "ميزات مخطّطة · غير متاحة بعد",
   "cat.previewFeatures": "مطبّقة في المعاينة التجريبية فقط",
-  "legal.reviewNote": "تصف هذه المسودة الموقع الحالي وليست شروطًا قانونية نهائية. يجب أن يراجعها المالك ومستشار قانوني محلي قبل النشر. لم يُحدَّد تاريخ سريان.",
+  "legal.reviewNote":
+    "تصف هذه المسودة الموقع الحالي وليست شروطًا قانونية نهائية. يجب أن يراجعها المالك ومستشار قانوني محلي قبل النشر. لم يُحدَّد تاريخ سريان.",
   "contact.social": "إنستغرام · تيك توك",
 };
