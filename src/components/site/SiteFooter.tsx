@@ -1,11 +1,14 @@
 import { Link } from "@tanstack/react-router";
 
+import { useAuthSession } from "@/lib/auth-session";
 import { useI18n } from "@/lib/i18n";
 
 import { Logo } from "./Logo";
 
 export function SiteFooter() {
   const { t } = useI18n();
+  const { ready, session } = useAuthSession();
+  const signedIn = ready && session !== null;
   return (
     <footer className="border-t border-border bg-paper-deep/50">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
@@ -51,16 +54,26 @@ export function SiteFooter() {
         <div>
           <h2 className="eyebrow mb-4 font-sans text-muted-foreground">{t("footer.account")}</h2>
           <ul className="space-y-2.5 text-sm">
-            <li>
-              <Link to="/sign-in" className="nav-link">
-                {t("nav.signIn")}
-              </Link>
-            </li>
-            <li>
-              <Link to="/sign-up" className="nav-link">
-                {t("footer.signUp")}
-              </Link>
-            </li>
+            {signedIn ? (
+              <li>
+                <Link to="/app" className="nav-link">
+                  {t("nav.openPlanner")}
+                </Link>
+              </li>
+            ) : (
+              <>
+                <li>
+                  <Link to="/sign-in" className="nav-link">
+                    {t("nav.signIn")}
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/sign-up" className="nav-link">
+                    {t("footer.signUp")}
+                  </Link>
+                </li>
+              </>
+            )}
             <li>
               <Link to="/products" className="nav-link">
                 {t("footer.products")}

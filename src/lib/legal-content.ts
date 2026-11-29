@@ -35,7 +35,7 @@ export const ABOUT: LegalDoc = {
       title: { en: "What we make", ar: "ما نقدّمه" },
       blocks: [
         p(
-          "MINIMA brings a student's week, deadlines, notes and habits into one quiet place, in English and Arabic. You can plan on screen and print the very same week on A4 paper.",
+          "MINIMA brings a student's week, deadlines, notes and habits into one quiet place, in English and Arabic. You can plan on screen and print the same week on A4 paper.",
           "يجمع MINIMA أسبوع الطالب ومواعيده وملاحظاته وعاداته في مكان هادئ واحد، بالعربية والإنجليزية. يمكنك التخطيط على الشاشة وطباعة الأسبوع نفسه على ورق A4.",
         ),
       ],
@@ -46,31 +46,31 @@ export const ABOUT: LegalDoc = {
       blocks: [
         list(
           [
-            "Starter — a free digital planner with the core views, tasks, notes, habits and a basic printable.",
-            "Starter — مخطِّط رقمي مجاني بالعروض الأساسية والمهام والملاحظات والعادات ونسخة مطبوعة أساسية.",
+            "Starter — the free digital planner with accounts, private cloud saving, core views, tasks, notes, habits, themes, built-in stickers and printing.",
+            "Starter — مخطِّط رقمي مجاني يتضمّن الحسابات والحفظ السحابي الخاص والعروض الأساسية والمهام والملاحظات والعادات والألوان والملصقات المدمجة والطباعة.",
           ],
           [
-            "MINIMA CLEAR — a paid subscription tier for advanced personalisation (pricing to be announced).",
-            "MINIMA CLEAR — باقة اشتراك مدفوعة للتخصيص المتقدّم (يُعلَن السعر لاحقًا).",
+            "MINIMA CLEAR — a concept preview of implemented customisation features. It is not a purchasable subscription.",
+            "MINIMA CLEAR — معاينة مفاهيمية لميزات تخصيص مطبّقة، وليست اشتراكًا متاحًا للشراء.",
+          ],
+          [
+            "MINIMA PLUS, PRO and MAX — coming soon. Their feature sets are not available yet.",
+            "MINIMA PLUS وPRO وMAX — قريبًا. مجموعات ميزاتها غير متاحة بعد.",
           ],
         ),
         p(
-          "All MINIMA products are digital and delivered online. We do not ship physical goods.",
-          "جميع منتجات MINIMA رقمية وتُقدَّم عبر الإنترنت، ولا نشحن أي منتجات مادية.",
+          "All MINIMA products are digital. No physical goods are shipped, and no paid subscriptions are currently available.",
+          "جميع منتجات MINIMA رقمية. لا نشحن منتجات مادية، ولا توجد حاليًا اشتراكات مدفوعة متاحة.",
         ),
       ],
     },
     {
-      id: "company",
-      title: { en: "The business behind MINIMA", ar: "النشاط التجاري وراء MINIMA" },
+      id: "contact",
+      title: { en: "Contact", ar: "التواصل" },
       blocks: [
         p(
-          "MINIMA is operated by {legalName}, registered in {country}. Commercial registration: {registrationNumber}.",
-          "يدير MINIMA {legalName}، المسجَّل في {country}. رقم السجل التجاري: {registrationNumber}.",
-        ),
-        p(
-          "Reach us at {supportEmail} or {supportPhone}.",
-          "تواصل معنا عبر {supportEmail} أو {supportPhone}.",
+          "MINIMA is the product name. For questions about the planner or your account, contact {supportEmail} or {supportPhone}. More contact channels are listed on the Contact page.",
+          "MINIMA هو اسم المنتج. لأسئلة المخطِّط أو حسابك، تواصل عبر {supportEmail} أو {supportPhone}. تجد قنوات التواصل الأخرى في صفحة «تواصل معنا».",
         ),
       ],
     },
@@ -80,8 +80,8 @@ export const ABOUT: LegalDoc = {
 export const PRIVACY: LegalDoc = {
   title: { en: "Privacy Policy", ar: "سياسة الخصوصية" },
   intro: {
-    en: "This policy explains what information MINIMA handles, why, and the choices you have. It is operated by {legalName} ({supportEmail}).",
-    ar: "توضّح هذه السياسة المعلومات التي يتعامل معها MINIMA وسبب ذلك والخيارات المتاحة لك. يُدار الموقع من قِبل {legalName} ({supportEmail}).",
+    en: "This draft explains what information the current MINIMA site handles and the choices you have. Questions can be sent to {supportEmail}.",
+    ar: "توضّح هذه المسودة المعلومات التي يتعامل معها موقع MINIMA الحالي والخيارات المتاحة لك. يمكن إرسال الأسئلة إلى {supportEmail}.",
   },
   sections: [
     {
@@ -89,12 +89,12 @@ export const PRIVACY: LegalDoc = {
       title: { en: "Your account", ar: "حسابك" },
       blocks: [
         p(
-          "To create an account we ask for your email address and a password. A display name is optional. Your password is stored by our sign-in provider in hashed form; we never see it.",
-          "لإنشاء حساب نطلب بريدك الإلكتروني وكلمة مرور، والاسم المعروض اختياري. يحفظ مزوّد تسجيل الدخول كلمة المرور بصيغة مشفّرة ولا نطّلع عليها.",
+          "To create an account we ask for your email address and a password. A display name is optional. Authentication is provided by Lovable Cloud; passwords are handled by that service and are not stored in MINIMA's profile or planner tables.",
+          "لإنشاء حساب نطلب بريدك الإلكتروني وكلمة مرور، والاسم المعروض اختياري. توفّر Lovable Cloud نظام المصادقة؛ يتولى ذلك النظام التعامل مع كلمات المرور، ولا تُحفظ كلمات المرور في جدولَي الملف الشخصي أو المخطِّط في MINIMA.",
         ),
         p(
-          "We use your email only to sign you in, confirm your address, reset your password and answer support requests.",
-          "نستخدم بريدك فقط لتسجيل الدخول وتأكيد العنوان وإعادة تعيين كلمة المرور والرد على طلبات الدعم.",
+          "We use your email to sign you in, confirm your address, reset your password and answer support requests.",
+          "نستخدم بريدك لتسجيل الدخول وتأكيد العنوان وإعادة تعيين كلمة المرور والرد على طلبات الدعم.",
         ),
       ],
     },
@@ -103,12 +103,12 @@ export const PRIVACY: LegalDoc = {
       title: { en: "Your planner content", ar: "محتوى مخطِّطك" },
       blocks: [
         p(
-          "Schedules, tasks, notes, habits, theme choices and sticker-board layout are saved privately to your account so you can use them on your devices. Database rules ensure only you can read or change them.",
-          "تُحفظ الجداول والمهام والملاحظات والعادات واختيارات الألوان وترتيب الملصقات بشكل خاص في حسابك لتستخدمها على أجهزتك، وتضمن قواعد قاعدة البيانات أن تكون أنت وحدك من يقرأها أو يعدّلها.",
+          "Schedules, tasks, notes, habits, theme choices and sticker-board layout are saved privately to your account. Authenticated database policies restrict reads and writes to the owner of each row.",
+          "تُحفظ الجداول والمهام والملاحظات والعادات واختيارات الألوان وترتيب الملصقات بشكل خاص في حسابك. تقتصر سياسات قاعدة البيانات للمستخدمين المسجّلين على قراءة الصفوف التي يملكها كل مستخدم وتعديلها.",
         ),
         p(
-          "Custom sticker images you upload are kept in your browser for the current session only and are not sent to our servers.",
-          "صور الملصقات التي ترفعها تبقى في متصفحك خلال الجلسة الحالية فقط ولا تُرسل إلى خوادمنا.",
+          "Custom sticker images you choose are represented by temporary browser object URLs. They remain in the current tab only, are excluded from saved planner data and disappear on refresh.",
+          "تُعرض صور الملصقات الخاصة التي تختارها عبر روابط مؤقتة في المتصفح. تبقى في علامة التبويب الحالية فقط، ولا تُضمَّن في بيانات المخطِّط المحفوظة، وتختفي عند التحديث.",
         ),
       ],
     },
@@ -120,14 +120,15 @@ export const PRIVACY: LegalDoc = {
           ["Your language choice (English or Arabic).", "اختيارك للغة (العربية أو الإنجليزية)."],
           ["Your sign-in session, so you stay signed in.", "جلسة تسجيل الدخول، لتبقى مسجّلًا."],
           [
-            "A local copy of planner data, used as a backup and for offline demo mode.",
-            "نسخة محلية من بيانات المخطِّط، تُستخدم كنسخة احتياطية ولوضع العرض دون اتصال.",
+            "A pre-account browser planner, if one exists, may be imported once when your account has no cloud planner. The browser copy is left unchanged as a backup.",
+            "إذا وُجد مخطِّط سابق في المتصفح قبل إنشاء الحساب، فقد يُستورد مرة واحدة عندما لا يحتوي حسابك على مخطِّط سحابي. تبقى نسخة المتصفح دون تغيير كنسخة احتياطية.",
           ],
         ),
         p(
-          "These are stored in your browser's local storage and are needed for the site to work. We do not use advertising cookies.",
-          "تُحفظ هذه البيانات في التخزين المحلي لمتصفحك وهي ضرورية لعمل الموقع، ولا نستخدم ملفات تعريف ارتباط إعلانية.",
+          "Loading and cloud-saving the current planner require a connection. If a save fails, the app marks the changes as not saved and offers a retry; it does not claim they reached your account.",
+          "يتطلّب تحميل المخطِّط الحالي وحفظه سحابيًا اتصالًا بالإنترنت. إذا تعذّر الحفظ، يوضّح التطبيق أن التغييرات لم تُحفظ ويتيح إعادة المحاولة، ولا يدّعي وصولها إلى حسابك.",
         ),
+        p("We do not use advertising cookies.", "لا نستخدم ملفات تعريف ارتباط إعلانية."),
       ],
     },
     {
@@ -135,12 +136,12 @@ export const PRIVACY: LegalDoc = {
       title: { en: "Visitor analytics", ar: "إحصاءات الزوار" },
       blocks: [
         p(
-          "We use Lovable's visitor analytics to understand how the site is used. It uses no cookies, stores nothing on your device, doesn't keep IP addresses and doesn't identify visitors. Lovable collects this data for us. Lovable's privacy policy (lovable.dev/privacy) explains how it handles it.",
-          "نستخدم إحصاءات الزوار من Lovable لفهم طريقة استخدام الموقع. لا تستخدم ملفات تعريف الارتباط، ولا تحفظ شيئًا على جهازك، ولا تحتفظ بعناوين IP، ولا تحدّد هوية الزوار. تجمع Lovable هذه البيانات نيابةً عنا، وتوضّح سياسة خصوصية Lovable ‏(lovable.dev/privacy) طريقة تعاملها معها.",
+          "Visitor analytics and click tracking are enabled for this Lovable project. Lovable may process page visits, clicks and technical usage or diagnostic information for us.",
+          "إحصاءات الزوار وتتبّع النقرات مفعّلان لهذا المشروع على Lovable. قد تعالج Lovable زيارات الصفحات والنقرات والمعلومات التقنية عن الاستخدام والتشخيص نيابةً عنا.",
         ),
         p(
-          "It records the pages visited, where visitors came from, their country, browser, operating system and device type, how long they stay, how fast pages load, errors, and which buttons and links are clicked. This is recorded for every visitor. Detailed data is kept for 90 days and daily summaries for a year.",
-          "تسجّل الصفحات التي تمّت زيارتها، ومصدر الزيارة، والدولة، والمتصفح، ونظام التشغيل، ونوع الجهاز، ومدة البقاء، وسرعة تحميل الصفحات، والأخطاء، والأزرار والروابط التي يُنقر عليها. يُسجَّل ذلك لكل زائر، وتُحفظ البيانات التفصيلية 90 يومًا والملخصات اليومية لمدة عام.",
+          "Provider-side collection, storage and retention are controlled by Lovable's current terms and privacy policy (lovable.dev/privacy). The owner must verify those terms and any required notices before finalising this draft.",
+          "تخضع عمليات الجمع والتخزين والاحتفاظ لدى المزوّد لشروط Lovable الحالية وسياسة خصوصيتها ‏(lovable.dev/privacy). يجب على المالك التحقق من تلك الشروط وأي إشعارات مطلوبة قبل اعتماد هذه المسودة.",
         ),
       ],
     },
@@ -150,17 +151,17 @@ export const PRIVACY: LegalDoc = {
       blocks: [
         list(
           [
-            "Lovable Cloud — hosts the site, the sign-in system and your saved planner data.",
-            "Lovable Cloud — يستضيف الموقع ونظام تسجيل الدخول وبيانات مخطِّطك المحفوظة.",
+            "Lovable Cloud — hosts the site, the sign-in system and saved planner data.",
+            "Lovable Cloud — يستضيف الموقع ونظام تسجيل الدخول وبيانات المخطِّط المحفوظة.",
           ],
           [
-            "Google Fonts — delivers the site's typefaces; your browser requests them from Google, which receives your IP address.",
-            "Google Fonts — يقدّم خطوط الموقع؛ يطلبها متصفحك من Google التي تتلقّى عنوان IP الخاص بك.",
+            "Google Fonts — delivers the site's typefaces; your browser requests them from Google, which receives the network information needed to answer that request.",
+            "Google Fonts — يقدّم خطوط الموقع؛ يطلبها متصفحك من Google التي تتلقّى معلومات الشبكة اللازمة للرد على الطلب.",
           ],
-          [
-            "Paymob (planned) — once enabled, card payments will be processed on Paymob's secure page. MINIMA will not see or store card numbers.",
-            "Paymob (مخطَّط له) — بعد التفعيل، ستُعالَج مدفوعات البطاقات في صفحة Paymob الآمنة، ولن تطّلع MINIMA على أرقام البطاقات أو تخزّنها.",
-          ],
+        ),
+        p(
+          "Paymob is not enabled. The site collects no payment details and sends no payment information to Paymob.",
+          "Paymob غير مفعّل. لا يجمع الموقع بيانات دفع ولا يرسل أي معلومات دفع إلى Paymob.",
         ),
         p("We do not sell your personal information.", "لا نبيع معلوماتك الشخصية."),
       ],
@@ -170,12 +171,12 @@ export const PRIVACY: LegalDoc = {
       title: { en: "Your choices and rights", ar: "خياراتك وحقوقك" },
       blocks: [
         p(
-          "You can view and edit your planner at any time. To access, correct or delete your account and data, email {supportEmail}. We'll respond within a reasonable time.",
-          "يمكنك عرض مخطِّطك وتعديله في أي وقت. لطلب الاطلاع على حسابك وبياناتك أو تصحيحها أو حذفها، راسلنا على {supportEmail} وسنردّ خلال مدة معقولة.",
+          "You can view and edit your planner while signed in. To request access, correction or deletion of your account and data, email {supportEmail}.",
+          "يمكنك عرض مخطِّطك وتعديله أثناء تسجيل الدخول. لطلب الاطلاع على حسابك وبياناتك أو تصحيحها أو حذفها، راسلنا على {supportEmail}.",
         ),
         p(
-          "Privacy rules differ by country; this draft must be reviewed against the laws that apply where MINIMA operates.",
-          "تختلف قواعد الخصوصية من بلد لآخر، ويجب مراجعة هذه المسودة وفق القوانين المطبَّقة حيث يعمل MINIMA.",
+          "Privacy rules differ by country. This draft must be reviewed by the owner and a local legal adviser against the laws that apply to MINIMA.",
+          "تختلف قواعد الخصوصية من بلد لآخر. يجب أن يراجع المالك ومستشار قانوني محلي هذه المسودة وفق القوانين المطبَّقة على MINIMA.",
         ),
       ],
     },
@@ -185,45 +186,35 @@ export const PRIVACY: LegalDoc = {
 export const REFUNDS: LegalDoc = {
   title: { en: "Refund & Cancellation Policy", ar: "سياسة الاسترداد والإلغاء" },
   intro: {
-    en: "This policy covers paid MINIMA subscriptions. The free Starter plan involves no payment.",
-    ar: "تنطبق هذه السياسة على اشتراكات MINIMA المدفوعة، أما باقة Starter المجانية فلا تتضمّن أي دفع.",
+    en: "Paid MINIMA subscriptions are not currently available. The free Starter plan involves no payment.",
+    ar: "اشتراكات MINIMA المدفوعة غير متاحة حاليًا. باقة Starter المجانية لا تتضمّن أي دفع.",
   },
   sections: [
     {
-      id: "product",
-      title: { en: "What you buy", ar: "ما تشتريه" },
+      id: "current",
+      title: { en: "Current availability", ar: "التوافر الحالي" },
       blocks: [
         p(
-          "MINIMA CLEAR is a digital subscription that unlocks extra personalisation in your online account. Nothing physical is shipped, so there are no delivery or return-shipping costs.",
-          "MINIMA CLEAR اشتراك رقمي يفتح ميزات تخصيص إضافية في حسابك على الإنترنت. لا يُشحن أي منتج مادي، فلا توجد تكاليف توصيل أو إرجاع.",
+          "No subscription payments, orders or renewals can be made through this site. Checkout is an informational plan preview only and collects no personal or payment details.",
+          "لا يمكن إجراء مدفوعات اشتراك أو طلبات أو تجديدات عبر هذا الموقع. صفحة الدفع معاينة معلوماتية للباقات فقط ولا تجمع بيانات شخصية أو بيانات دفع.",
+        ),
+        p(
+          "CLEAR is a non-purchasable concept preview. PLUS, PRO and MAX are coming soon. Displayed prices are informational and are not an offer to subscribe.",
+          "CLEAR معاينة مفاهيمية غير متاحة للشراء، وPLUS وPRO وMAX قريبًا. الأسعار المعروضة للمعلومات وليست عرضًا للاشتراك.",
         ),
       ],
     },
     {
-      id: "cancel",
-      title: { en: "Cancelling", ar: "الإلغاء" },
+      id: "future",
+      title: { en: "Future paid plans", ar: "الباقات المدفوعة مستقبلًا" },
       blocks: [
         p(
-          "You can cancel a subscription at any time by contacting {supportEmail}. Cancellation stops future renewals; you keep CLEAR features until the end of the period already paid for. Your planner content is never deleted when you cancel — your account returns to Starter.",
-          "يمكنك إلغاء الاشتراك في أي وقت بالتواصل عبر {supportEmail}. يوقف الإلغاء التجديدات القادمة، وتحتفظ بميزات CLEAR حتى نهاية الفترة المدفوعة. لا يُحذف محتوى مخطِّطك عند الإلغاء، بل يعود حسابك إلى باقة Starter.",
-        ),
-      ],
-    },
-    {
-      id: "refunds",
-      title: { en: "Refunds", ar: "الاسترداد" },
-      blocks: [
-        p(
-          "You may request a refund within {refundWindowDays} days of a payment by emailing {supportEmail} with the email on your account and the payment date.",
-          "يمكنك طلب استرداد خلال {refundWindowDays} يومًا من تاريخ الدفع بمراسلة {supportEmail} مع ذكر بريد حسابك وتاريخ الدفع.",
+          "Because paid subscriptions have not launched, there are no paid-subscription cancellations or refunds to process. Final cancellation, renewal and refund terms will be published before paid plans become available.",
+          "لأن الاشتراكات المدفوعة لم تُطلق، لا توجد عمليات إلغاء أو استرداد لاشتراكات مدفوعة. ستُنشر شروط الإلغاء والتجديد والاسترداد النهائية قبل إتاحة الباقات المدفوعة.",
         ),
         p(
-          "Approved refunds are returned to the original payment method through Paymob. The time for the money to appear depends on your bank.",
-          "تُعاد المبالغ المستردّة المعتمدة إلى وسيلة الدفع الأصلية عبر Paymob، وتعتمد مدة ظهورها على مصرفك.",
-        ),
-        p(
-          "Duplicate charges or charges made in error are always refunded in full.",
-          "تُستردّ دائمًا بالكامل المبالغ المخصومة مرتين أو عن طريق الخطأ.",
+          "Those future terms require owner approval and local legal review. No refund window, retention period or payment-processor commitment is made in this draft.",
+          "تتطلّب تلك الشروط المستقبلية موافقة المالك ومراجعة قانونية محلية. لا تتضمّن هذه المسودة التزامًا بمدة استرداد أو احتفاظ بالمزايا أو معالجة عبر مزوّد دفع.",
         ),
       ],
     },
@@ -232,8 +223,8 @@ export const REFUNDS: LegalDoc = {
       title: { en: "Questions", ar: "استفسارات" },
       blocks: [
         p(
-          "Contact {legalName} at {supportEmail} or {supportPhone}.",
-          "تواصل مع {legalName} عبر {supportEmail} أو {supportPhone}.",
+          "Questions about this draft can be sent to {supportEmail} or {supportPhone}.",
+          "يمكن إرسال الأسئلة عن هذه المسودة إلى {supportEmail} أو {supportPhone}.",
         ),
       ],
     },

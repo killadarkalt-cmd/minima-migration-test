@@ -445,6 +445,8 @@ export const en = {
   "auth.reset.failed": "Couldn't send the link",
   "auth.reset.sentTitle": "Check your inbox",
   "auth.reset.sentBody": "If an account exists for that email, a reset link is on its way.",
+  "auth.reset.verifyingTitle": "Confirming your reset link",
+  "auth.reset.verifyingBody": "Please wait while we securely open the password reset form.",
   "auth.reset.expiredTitle": "This link has expired or was already used",
   "auth.reset.expiredBody": "Enter your email to get a new one.",
   "auth.update.title": "Choose a new password",

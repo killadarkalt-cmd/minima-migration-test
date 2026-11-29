@@ -1,10 +1,14 @@
-# Current focused MINIMA update
+# MINIMA production-readiness pass
 
-- [x] Synchronize approved monthly/annual pricing and safe public selected-plan preview.
-- [x] Improve dashboard/task/planner mobile layout without redesign.
-- [x] Run tests and inspect English/Arabic public and authenticated mobile pages where accessible.
-- [ ] Approved PLUS/PRO/MAX feature descriptions: blocked until their feature sets are available in project discussions or supplied by owner.
+- [x] Inspect source, schema, migration, environment references, routes, auth, planner flow, legal pages and tests.
+- [ ] Correct migration-test/demo and legal-policy contradictions without changing approved brand or catalogue.
+- [ ] Replace existing owner-only RLS policy expressions idempotently to resolve linter performance warnings; add no tables.
+- [ ] Fix verified planner, session-navigation, mobile and accessibility issues; add focused tests.
+- [ ] Exercise auth, planner CRUD/sync, persistence, sign-out, Arabic RTL, mobile and offline behavior in a real browser where possible.
+- [ ] Run Prettier, ESLint, TypeScript, Vitest and production build; inspect actionable warnings.
+- [ ] Commit changes and report remaining owner/legal/payment blockers. Do not deploy or publish.
 
-## Deferred prior legal work (outside this pass)
+## Still blocked by owner input
 
-- [ ] Correct About, Refund, Privacy and Contact claims; owner/legal verification remains pending.
+- PLUS/PRO/MAX feature descriptions remain unavailable and must stay coming soon.
+- Legal identity, registration/tax details, support hours, effective policy dates and local legal review remain owner-supplied items.

@@ -12,6 +12,8 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import type { DictKey } from "@/lib/dictionary";
 import { authErrorKey } from "@/lib/auth-errors";
+import { recoveryLinkMode } from "@/lib/auth-recovery";
+import { useAuthSession } from "@/lib/auth-session";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/reset-password")({
@@ -31,19 +33,18 @@ export const Route = createFileRoute("/reset-password")({
   component: ResetPassword,
 });
 
-type Mode = "request" | "sent" | "update" | "expired";
+type Mode = "request" | "sent" | "verifying" | "update" | "expired";
 
 function ResetPassword() {
   const { t } = useI18n();
+  const { recovery } = useAuthSession();
   const [mode, setMode] = useState<Mode>("request");
 
-  // The emailed link lands here with a recovery token (or an error) in the URL hash.
-  // Read it before the auth client consumes and clears the hash.
+  // Support hash-token and PKCE links. The root auth listener owns PASSWORD_RECOVERY.
   useEffect(() => {
-    const hash = window.location.hash;
-    if (hash.includes("error_code=") || hash.includes("error=")) setMode("expired");
-    else if (hash.includes("type=recovery")) setMode("update");
-  }, []);
+    const next = recoveryLinkMode(window.location.hash, window.location.search, recovery);
+    if (next !== "request") setMode(next);
+  }, [recovery]);
 
   const isUpdate = mode === "update";
   return (
@@ -56,6 +57,11 @@ function ResetPassword() {
         </Link>
       }
     >
+      {mode === "verifying" ? (
+        <AuthStatus tone="info" title={t("auth.reset.verifyingTitle")}>
+          <p>{t("auth.reset.verifyingBody")}</p>
+        </AuthStatus>
+      ) : null}
       {mode === "update" ? <UpdateForm onExpired={() => setMode("expired")} /> : null}
       {mode === "request" || mode === "expired" ? (
         <>

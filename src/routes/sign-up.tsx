@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 
 import {
   AuthField,
@@ -11,6 +11,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import type { DictKey } from "@/lib/dictionary";
 import { authErrorKey } from "@/lib/auth-errors";
+import { useAuthSession } from "@/lib/auth-session";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/sign-up")({
@@ -36,12 +37,17 @@ type Errors = Partial<Record<"name" | "email" | "password" | "confirm", string>>
 function SignUp() {
   const { t, lang } = useI18n();
   const navigate = useNavigate();
+  const { ready, session } = useAuthSession();
   const [form, setForm] = useState({ name: "", email: "", password: "", confirm: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [formError, setFormError] = useState<DictKey | null>(null);
   const [pending, setPending] = useState(false);
   const [sentTo, setSentTo] = useState<string | null>(null);
   const set = (k: keyof typeof form) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
+
+  useEffect(() => {
+    if (ready && session) void navigate({ to: "/app", replace: true });
+  }, [ready, session, navigate]);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();

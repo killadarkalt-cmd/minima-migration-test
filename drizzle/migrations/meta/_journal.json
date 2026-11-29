@@ -8,6 +8,13 @@
       "when": 1795380748261,
       "tag": "0000_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795969877494,
+      "tag": "0001_optimize_owner_rls_policies",
+      "breakpoints": true
     }
   ]
 }

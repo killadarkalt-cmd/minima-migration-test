@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { useAuthSession } from "@/lib/auth-session";
 import { useI18n } from "@/lib/i18n";
 
 import { LanguageToggle } from "./LanguageToggle";
@@ -11,7 +12,9 @@ import { Logo } from "./Logo";
 
 export function SiteHeader() {
   const { t, dir } = useI18n();
+  const { ready, session } = useAuthSession();
   const [open, setOpen] = useState(false);
+  const signedIn = ready && session !== null;
 
   const links = (
     <>
@@ -39,9 +42,11 @@ export function SiteHeader() {
         </nav>
         <div className="hidden items-center gap-2 md:flex">
           <LanguageToggle />
-          <Button asChild variant="ghost" size="sm" className="rounded-full">
-            <Link to="/sign-in">{t("nav.signIn")}</Link>
-          </Button>
+          {!signedIn ? (
+            <Button asChild variant="ghost" size="sm" className="rounded-full">
+              <Link to="/sign-in">{t("nav.signIn")}</Link>
+            </Button>
+          ) : null}
           <Button asChild size="sm" className="rounded-full px-4">
             <Link to="/app">{t("nav.openPlanner")}</Link>
           </Button>
@@ -64,11 +69,13 @@ export function SiteHeader() {
                 {links}
               </nav>
               <div className="mt-auto flex flex-col gap-2">
-                <Button asChild variant="paper" size="lg">
-                  <Link to="/sign-in" onClick={() => setOpen(false)}>
-                    {t("nav.signIn")}
-                  </Link>
-                </Button>
+                {!signedIn ? (
+                  <Button asChild variant="paper" size="lg">
+                    <Link to="/sign-in" onClick={() => setOpen(false)}>
+                      {t("nav.signIn")}
+                    </Link>
+                  </Button>
+                ) : null}
                 <Button asChild size="lg">
                   <Link to="/app" onClick={() => setOpen(false)}>
                     {t("nav.openPlanner")}
