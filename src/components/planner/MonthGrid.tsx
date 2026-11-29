@@ -1,4 +1,12 @@
-import { addDays, eachDayOfInterval, endOfMonth, endOfWeek, isSameMonth, isToday, startOfMonth } from "date-fns";
+import {
+  addDays,
+  eachDayOfInterval,
+  endOfMonth,
+  endOfWeek,
+  isSameMonth,
+  isToday,
+  startOfMonth,
+} from "date-fns";
 
 import { categoryClass } from "@/lib/catalog";
 import { useI18n } from "@/lib/i18n";
@@ -19,8 +27,13 @@ export function MonthGrid({
 }) {
   const { t, formatDate } = useI18n();
   const first = weekStart(startOfMonth(month));
-  const days = eachDayOfInterval({ start: first, end: endOfWeek(endOfMonth(month), { weekStartsOn: 1 }) });
-  const weekdays = Array.from({ length: 7 }, (_, i) => formatDate(addDays(first, i), { weekday: "short" }));
+  const days = eachDayOfInterval({
+    start: first,
+    end: endOfWeek(endOfMonth(month), { weekStartsOn: 1 }),
+  });
+  const weekdays = Array.from({ length: 7 }, (_, i) =>
+    formatDate(addDays(first, i), { weekday: "short" }),
+  );
 
   return (
     <div className="card-paper overflow-hidden">
@@ -34,7 +47,9 @@ export function MonthGrid({
       <div className="grid grid-cols-7">
         {days.map((d) => {
           const iso = toISODate(d);
-          const dayEntries = entries.filter((e) => e.date === iso).sort((a, b) => a.start.localeCompare(b.start));
+          const dayEntries = entries
+            .filter((e) => e.date === iso)
+            .sort((a, b) => a.start.localeCompare(b.start));
           const dueCount = tasks.filter((x) => x.due === iso && !x.done).length;
           const inMonth = isSameMonth(d, month);
           return (
@@ -49,22 +64,42 @@ export function MonthGrid({
               )}
             >
               <span className="flex items-center justify-between">
-                <span className={cn("grid size-6 place-items-center rounded-full text-xs tabular-nums", isToday(d) && "bg-primary text-primary-foreground")}>
+                <span
+                  className={cn(
+                    "grid size-6 place-items-center rounded-full text-xs tabular-nums",
+                    isToday(d) && "bg-primary text-primary-foreground",
+                  )}
+                >
                   {formatDate(d, { day: "numeric" })}
                 </span>
-                {dueCount > 0 ? <span className="size-1.5 rounded-full bg-destructive" aria-hidden="true" /> : null}
+                {dueCount > 0 ? (
+                  <span className="size-1.5 rounded-full bg-destructive" aria-hidden="true" />
+                ) : null}
               </span>
               <span className="hidden flex-col gap-0.5 md:flex">
                 {dayEntries.slice(0, 3).map((e) => (
-                  <span key={e.id} className={cn("truncate rounded px-1.5 py-0.5 text-[0.65rem] text-foreground", categoryClass(e.category))}>
+                  <span
+                    key={e.id}
+                    className={cn(
+                      "truncate rounded px-1.5 py-0.5 text-[0.65rem] text-foreground",
+                      categoryClass(e.category),
+                    )}
+                  >
                     {e.title}
                   </span>
                 ))}
-                {dayEntries.length > 3 ? <span className="text-[0.65rem] text-muted-foreground">{t("planner.more", { n: dayEntries.length - 3 })}</span> : null}
+                {dayEntries.length > 3 ? (
+                  <span className="text-[0.65rem] text-muted-foreground">
+                    {t("planner.more", { n: dayEntries.length - 3 })}
+                  </span>
+                ) : null}
               </span>
               <span className="flex flex-wrap gap-0.5 md:hidden">
                 {dayEntries.slice(0, 4).map((e) => (
-                  <span key={e.id} className={cn("size-1.5 rounded-full", categoryClass(e.category))} />
+                  <span
+                    key={e.id}
+                    className={cn("size-1.5 rounded-full", categoryClass(e.category))}
+                  />
                 ))}
               </span>
             </button>

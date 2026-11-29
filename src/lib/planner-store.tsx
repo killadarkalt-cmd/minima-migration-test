@@ -85,7 +85,8 @@ export function PlannerProvider({ userId, children }: { userId: string; children
   }, []);
 
   const fetchRow = useCallback(
-    () => supabase.from("planner_data").select("data, updated_at").eq("user_id", userId).maybeSingle(),
+    () =>
+      supabase.from("planner_data").select("data, updated_at").eq("user_id", userId).maybeSingle(),
     [userId],
   );
 
@@ -192,7 +193,13 @@ export function PlannerProvider({ userId, children }: { userId: string; children
 
   // Keep re-saving while edits keep arriving during a save.
   useEffect(() => {
-    if (status === "pending" && !timer.current && !inFlight.current && dirty.current && phase === "ready") {
+    if (
+      status === "pending" &&
+      !timer.current &&
+      !inFlight.current &&
+      dirty.current &&
+      phase === "ready"
+    ) {
       timer.current = setTimeout(() => {
         timer.current = null;
         void save();
@@ -271,13 +278,18 @@ export function PlannerProvider({ userId, children }: { userId: string; children
       <div className="grid min-h-screen place-items-center bg-background px-6">
         {phase === "loading" ? (
           <p role="status" className="flex items-center gap-3 text-muted-foreground">
-            <Loader2 className="size-5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+            <Loader2
+              className="size-5 animate-spin motion-reduce:animate-none"
+              aria-hidden="true"
+            />
             {t("sync.loading")}
           </p>
         ) : (
           <div role="alert" className="card-paper max-w-sm space-y-4 p-6 text-center">
             <p className="font-display text-2xl">{t("sync.loadErrorTitle")}</p>
-            <p className="text-sm text-muted-foreground">{t(phase === "invalid" ? "sync.invalid" : "sync.loadError")}</p>
+            <p className="text-sm text-muted-foreground">
+              {t(phase === "invalid" ? "sync.invalid" : "sync.loadError")}
+            </p>
             <Button onClick={() => void load()} className="w-full">
               {t("sync.retry")}
             </Button>

@@ -20,9 +20,15 @@ export const Route = createFileRoute("/app/stickers")({
   head: () => ({
     meta: [
       { title: "Sticker board — MINIMA" },
-      { name: "description", content: "Arrange built-in stickers on a board: move, resize and rotate them." },
+      {
+        name: "description",
+        content: "Arrange built-in stickers on a board: move, resize and rotate them.",
+      },
       { property: "og:title", content: "Sticker board — MINIMA" },
-      { property: "og:description", content: "Arrange, resize and rotate stickers in the MINIMA demo planner." },
+      {
+        property: "og:description",
+        content: "Arrange, resize and rotate stickers in the MINIMA demo planner.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -110,12 +116,21 @@ function StickersPage() {
                     max={MAX_SCALE * 100}
                     step={5}
                     value={[Math.round(selected.scale * 100)]}
-                    onValueChange={([v = 100]) => dispatch({ type: "sticker/update", id: selected.id, patch: { scale: v / 100 } })}
+                    onValueChange={([v = 100]) =>
+                      dispatch({
+                        type: "sticker/update",
+                        id: selected.id,
+                        patch: { scale: v / 100 },
+                      })
+                    }
                   />
                 </div>
                 <div className="space-y-2">
                   <Label id="rot-label">
-                    {t("st.rotation")} <span className="tabular-nums text-muted-foreground" dir="ltr">{selected.rotation}°</span>
+                    {t("st.rotation")}{" "}
+                    <span className="tabular-nums text-muted-foreground" dir="ltr">
+                      {selected.rotation}°
+                    </span>
                   </Label>
                   <Slider
                     aria-labelledby="rot-label"
@@ -123,14 +138,38 @@ function StickersPage() {
                     max={180}
                     step={1}
                     value={[selected.rotation]}
-                    onValueChange={([v = 0]) => dispatch({ type: "sticker/update", id: selected.id, patch: { rotation: v } })}
+                    onValueChange={([v = 0]) =>
+                      dispatch({ type: "sticker/update", id: selected.id, patch: { rotation: v } })
+                    }
                   />
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <Button variant="paper" size="icon" aria-label={`${t("st.rotation")} −15°`} onClick={() => dispatch({ type: "sticker/update", id: selected.id, patch: { rotation: selected.rotation - 15 } })}>
+                  <Button
+                    variant="paper"
+                    size="icon"
+                    aria-label={`${t("st.rotation")} −15°`}
+                    onClick={() =>
+                      dispatch({
+                        type: "sticker/update",
+                        id: selected.id,
+                        patch: { rotation: selected.rotation - 15 },
+                      })
+                    }
+                  >
                     <RotateCcw />
                   </Button>
-                  <Button variant="paper" size="icon" aria-label={`${t("st.rotation")} +15°`} onClick={() => dispatch({ type: "sticker/update", id: selected.id, patch: { rotation: selected.rotation + 15 } })}>
+                  <Button
+                    variant="paper"
+                    size="icon"
+                    aria-label={`${t("st.rotation")} +15°`}
+                    onClick={() =>
+                      dispatch({
+                        type: "sticker/update",
+                        id: selected.id,
+                        patch: { rotation: selected.rotation + 15 },
+                      })
+                    }
+                  >
                     <RotateCw />
                   </Button>
                   <Button
@@ -172,7 +211,14 @@ function StickersPage() {
             {canUpload ? (
               <div className="space-y-4">
                 <Notice title={t("prototype.label")}>{t("st.uploadNote")}</Notice>
-                <input ref={fileRef} type="file" accept={ACCEPTED.join(",")} className="sr-only" onChange={onFile} aria-label={t("st.uploadButton")} />
+                <input
+                  ref={fileRef}
+                  type="file"
+                  accept={ACCEPTED.join(",")}
+                  className="sr-only"
+                  onChange={onFile}
+                  aria-label={t("st.uploadButton")}
+                />
                 <Button variant="paper" className="w-full" onClick={() => fileRef.current?.click()}>
                   <ImagePlus aria-hidden="true" />
                   {t("st.uploadButton")}
@@ -185,7 +231,13 @@ function StickersPage() {
                 {uploads.length > 0 ? (
                   <div className="flex flex-wrap gap-2">
                     {uploads.map((src) => (
-                      <button key={src} type="button" onClick={() => place("custom", src)} aria-label={t("st.add", { name: t("st.custom") })} className="rounded-2xl transition-transform hover:-translate-y-0.5">
+                      <button
+                        key={src}
+                        type="button"
+                        onClick={() => place("custom", src)}
+                        aria-label={t("st.add", { name: t("st.custom") })}
+                        className="rounded-2xl transition-transform hover:-translate-y-0.5"
+                      >
                         <StickerArt customSrc={src} className="size-14" />
                       </button>
                     ))}

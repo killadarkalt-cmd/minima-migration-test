@@ -1,5 +1,13 @@
 import { DirectionProvider } from "@radix-ui/react-direction";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 
 import { ar, en, type DictKey } from "./dictionary";
 
@@ -47,7 +55,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       toggleLang: () => setLang(lang === "ar" ? "en" : "ar"),
       t: (key, vars) => {
         let text = dict[key] ?? en[key];
-        if (vars) for (const [k, v] of Object.entries(vars)) text = text.replaceAll(`{${k}}`, String(v));
+        if (vars)
+          for (const [k, v] of Object.entries(vars)) text = text.replaceAll(`{${k}}`, String(v));
         return text;
       },
       formatDate: (date, options) => new Intl.DateTimeFormat(locale, options).format(date),

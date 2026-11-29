@@ -43,7 +43,8 @@ export const CATEGORIES: { id: Category; label: DictKey; className: string }[] =
   { id: "health", label: "cat.health", className: "bg-cat-health" },
 ];
 
-export const categoryClass = (c: Category) => CATEGORIES.find((x) => x.id === c)?.className ?? "bg-cat-class";
+export const categoryClass = (c: Category) =>
+  CATEGORIES.find((x) => x.id === c)?.className ?? "bg-cat-class";
 
 export const PRIORITIES: { id: Priority; label: DictKey; className: string }[] = [
   { id: "high", label: "prio.high", className: "bg-cat-personal text-foreground" },

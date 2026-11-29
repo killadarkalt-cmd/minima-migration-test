@@ -42,7 +42,11 @@ export type InitialChoice =
  * - With no cloud planner, this browser's demo data is imported once (if valid and not imported before).
  * - Otherwise the account starts empty.
  */
-export function chooseInitialPlanner(cloudDoc: unknown | null, localRaw: string | null, alreadyImported: boolean): InitialChoice {
+export function chooseInitialPlanner(
+  cloudDoc: unknown | null,
+  localRaw: string | null,
+  alreadyImported: boolean,
+): InitialChoice {
   if (cloudDoc !== null && cloudDoc !== undefined) {
     const state = parseCloudDocument(cloudDoc);
     return state ? { source: "cloud", state } : { source: "invalid" };
@@ -79,6 +83,7 @@ export function safeRedirect(target: unknown): string {
   if (typeof target !== "string") return "/app";
   if (!target.startsWith("/app") || target.startsWith("//") || target.includes("\\")) return "/app";
   const rest = target.slice(4);
-  if (rest !== "" && !rest.startsWith("/") && !rest.startsWith("?") && !rest.startsWith("#")) return "/app";
+  if (rest !== "" && !rest.startsWith("/") && !rest.startsWith("?") && !rest.startsWith("#"))
+    return "/app";
   return target;
 }

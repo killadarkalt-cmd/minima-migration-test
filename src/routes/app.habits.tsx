@@ -8,9 +8,15 @@ export const Route = createFileRoute("/app/habits")({
   head: () => ({
     meta: [
       { title: "Habits — MINIMA" },
-      { name: "description", content: "Track small daily habits and streaks in the MINIMA demo planner." },
+      {
+        name: "description",
+        content: "Track small daily habits and streaks in the MINIMA demo planner.",
+      },
       { property: "og:title", content: "Habits — MINIMA" },
-      { property: "og:description", content: "Track small daily habits and streaks in the MINIMA demo planner." },
+      {
+        property: "og:description",
+        content: "Track small daily habits and streaks in the MINIMA demo planner.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -23,7 +29,9 @@ function HabitsPage() {
   return (
     <>
       <PageHeader title={t("habits.title")} sub={t("habits.sub")} />
-      <Panel><HabitTracker /></Panel>
+      <Panel>
+        <HabitTracker />
+      </Panel>
     </>
   );
 }

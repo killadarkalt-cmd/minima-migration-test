@@ -136,11 +136,14 @@
 
   --app-surface: var(--background);
 
-  --shadow-paper: 0 1px 0 oklch(1 0 0 / 0.7) inset, 0 1px 2px oklch(0.3 0.03 80 / 0.06),
+  --shadow-paper:
+    0 1px 0 oklch(1 0 0 / 0.7) inset, 0 1px 2px oklch(0.3 0.03 80 / 0.06),
     0 8px 24px -12px oklch(0.3 0.03 80 / 0.14);
-  --shadow-lift: 0 1px 0 oklch(1 0 0 / 0.7) inset, 0 2px 4px oklch(0.3 0.03 80 / 0.06),
+  --shadow-lift:
+    0 1px 0 oklch(1 0 0 / 0.7) inset, 0 2px 4px oklch(0.3 0.03 80 / 0.06),
     0 18px 40px -18px oklch(0.3 0.04 120 / 0.28);
-  --shadow-sheet: 0 30px 80px -30px oklch(0.25 0.04 140 / 0.35), 0 2px 6px oklch(0.3 0.03 80 / 0.08);
+  --shadow-sheet:
+    0 30px 80px -30px oklch(0.25 0.04 140 / 0.35), 0 2px 6px oklch(0.3 0.03 80 / 0.08);
 
   --chart-1: oklch(0.37 0.065 157);
   --chart-2: oklch(0.6 0.08 150);
@@ -227,8 +230,12 @@
   background-image:
     radial-gradient(oklch(0.5 0.03 80 / 0.05) 1px, transparent 1px),
     radial-gradient(oklch(0.5 0.03 80 / 0.035) 1px, transparent 1px);
-  background-size: 22px 22px, 13px 13px;
-  background-position: 0 0, 7px 9px;
+  background-size:
+    22px 22px,
+    13px 13px;
+  background-position:
+    0 0,
+    7px 9px;
 }
 
 @utility dot-grid {

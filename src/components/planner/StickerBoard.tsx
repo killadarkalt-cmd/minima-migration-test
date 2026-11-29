@@ -15,21 +15,44 @@ export const MAX_SCALE = 2.5;
 
 type Gesture =
   | { kind: "move"; id: string; startX: number; startY: number; originX: number; originY: number }
-  | { kind: "transform"; id: string; cx: number; cy: number; startDist: number; startAngle: number; originScale: number; originRotation: number };
+  | {
+      kind: "transform";
+      id: string;
+      cx: number;
+      cy: number;
+      startDist: number;
+      startAngle: number;
+      originScale: number;
+      originRotation: number;
+    };
 
-export function StickerBoard({ selectedId, onSelect }: { selectedId: string | null; onSelect: (id: string | null) => void }) {
+export function StickerBoard({
+  selectedId,
+  onSelect,
+}: {
+  selectedId: string | null;
+  onSelect: (id: string | null) => void;
+}) {
   const { t } = useI18n();
   const { state, dispatch } = usePlanner();
   const boardRef = useRef<HTMLDivElement>(null);
   const gesture = useRef<Gesture | null>(null);
 
-  const update = (id: string, patch: Partial<PlacedSticker>) => dispatch({ type: "sticker/update", id, patch });
+  const update = (id: string, patch: Partial<PlacedSticker>) =>
+    dispatch({ type: "sticker/update", id, patch });
 
   function startMove(e: PointerEvent<HTMLDivElement>, s: PlacedSticker) {
     if (e.button !== 0) return;
     onSelect(s.id);
     e.currentTarget.setPointerCapture(e.pointerId);
-    gesture.current = { kind: "move", id: s.id, startX: e.clientX, startY: e.clientY, originX: s.x, originY: s.y };
+    gesture.current = {
+      kind: "move",
+      id: s.id,
+      startX: e.clientX,
+      startY: e.clientY,
+      originX: s.x,
+      originY: s.y,
+    };
   }
 
   function startTransform(e: PointerEvent<HTMLButtonElement>, s: PlacedSticker) {
@@ -111,7 +134,10 @@ export function StickerBoard({ selectedId, onSelect }: { selectedId: string | nu
       className="dot-grid relative aspect-[4/3] w-full touch-none select-none overflow-hidden rounded-2xl border border-border bg-paper shadow-sheet"
     >
       {state.stickers.length === 0 ? (
-        <p className="pointer-events-none absolute inset-0 grid place-items-center px-6 text-center text-sm text-muted-foreground" dir="auto">
+        <p
+          className="pointer-events-none absolute inset-0 grid place-items-center px-6 text-center text-sm text-muted-foreground"
+          dir="auto"
+        >
           {t("st.selectHint")}
         </p>
       ) : null}
@@ -132,10 +158,22 @@ export function StickerBoard({ selectedId, onSelect }: { selectedId: string | nu
             onPointerCancel={endGesture}
             onKeyDown={(e) => onKey(e, s)}
             onFocus={() => onSelect(s.id)}
-            className={cn("absolute cursor-grab outline-none active:cursor-grabbing", selected ? "z-10" : "z-[1]")}
-            style={{ left: `${s.x}%`, top: `${s.y}%`, transform: `translate(-50%, -50%) rotate(${s.rotation}deg) scale(${s.scale})` }}
+            className={cn(
+              "absolute cursor-grab outline-none active:cursor-grabbing",
+              selected ? "z-10" : "z-[1]",
+            )}
+            style={{
+              left: `${s.x}%`,
+              top: `${s.y}%`,
+              transform: `translate(-50%, -50%) rotate(${s.rotation}deg) scale(${s.scale})`,
+            }}
           >
-            <div className={cn("relative rounded-[1.4rem] p-1 transition-shadow", selected && "ring-2 ring-primary ring-offset-2 ring-offset-paper")}>
+            <div
+              className={cn(
+                "relative rounded-[1.4rem] p-1 transition-shadow",
+                selected && "ring-2 ring-primary ring-offset-2 ring-offset-paper",
+              )}
+            >
               <StickerArt def={def} customSrc={s.customSrc} />
               {selected ? (
                 <button

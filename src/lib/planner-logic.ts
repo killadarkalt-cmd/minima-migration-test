@@ -34,7 +34,9 @@ export function newId(prefix: string): string {
 
 export type EntryError = "titleRequired" | "endBeforeStart" | "dateRequired";
 
-export function validateEntry(entry: Pick<ScheduleEntry, "title" | "date" | "start" | "end">): EntryError | null {
+export function validateEntry(
+  entry: Pick<ScheduleEntry, "title" | "date" | "start" | "end">,
+): EntryError | null {
   if (!entry.title.trim()) return "titleRequired";
   if (!entry.date) return "dateRequired";
   if (timeToMinutes(entry.end) <= timeToMinutes(entry.start)) return "endBeforeStart";
@@ -111,16 +113,96 @@ export function createSeed(today: Date): PlannerState {
   const d = (offset: number) => toISODate(addDays(mon, offset));
   const t = (offset: number) => toISODate(addDays(today, offset));
   const entries: ScheduleEntry[] = [
-    { id: "e1", title: "Calculus lecture", date: d(0), start: "09:00", end: "10:30", category: "class", note: "Room B12 — bring problem set 3" },
-    { id: "e2", title: "Deep study: chemistry", date: d(0), start: "14:00", end: "16:00", category: "study", note: "" },
-    { id: "e3", title: "Study group", date: d(1), start: "13:00", end: "15:00", category: "study", note: "Library, 2nd floor" },
-    { id: "e4", title: "Chemistry lab", date: d(2), start: "10:00", end: "12:00", category: "class", note: "" },
-    { id: "e5", title: "Café shift", date: d(2), start: "17:00", end: "20:00", category: "work", note: "" },
-    { id: "e6", title: "Yoga", date: d(3), start: "07:30", end: "08:30", category: "health", note: "" },
-    { id: "e7", title: "Literature seminar", date: d(3), start: "11:00", end: "12:30", category: "class", note: "" },
-    { id: "e8", title: "Essay writing", date: d(4), start: "15:00", end: "17:00", category: "study", note: "Draft intro + outline" },
-    { id: "e9", title: "Family lunch", date: d(5), start: "12:30", end: "14:00", category: "personal", note: "" },
-    { id: "e10", title: "Weekly review", date: d(6), start: "18:00", end: "18:45", category: "personal", note: "Plan next week" },
+    {
+      id: "e1",
+      title: "Calculus lecture",
+      date: d(0),
+      start: "09:00",
+      end: "10:30",
+      category: "class",
+      note: "Room B12 — bring problem set 3",
+    },
+    {
+      id: "e2",
+      title: "Deep study: chemistry",
+      date: d(0),
+      start: "14:00",
+      end: "16:00",
+      category: "study",
+      note: "",
+    },
+    {
+      id: "e3",
+      title: "Study group",
+      date: d(1),
+      start: "13:00",
+      end: "15:00",
+      category: "study",
+      note: "Library, 2nd floor",
+    },
+    {
+      id: "e4",
+      title: "Chemistry lab",
+      date: d(2),
+      start: "10:00",
+      end: "12:00",
+      category: "class",
+      note: "",
+    },
+    {
+      id: "e5",
+      title: "Café shift",
+      date: d(2),
+      start: "17:00",
+      end: "20:00",
+      category: "work",
+      note: "",
+    },
+    {
+      id: "e6",
+      title: "Yoga",
+      date: d(3),
+      start: "07:30",
+      end: "08:30",
+      category: "health",
+      note: "",
+    },
+    {
+      id: "e7",
+      title: "Literature seminar",
+      date: d(3),
+      start: "11:00",
+      end: "12:30",
+      category: "class",
+      note: "",
+    },
+    {
+      id: "e8",
+      title: "Essay writing",
+      date: d(4),
+      start: "15:00",
+      end: "17:00",
+      category: "study",
+      note: "Draft intro + outline",
+    },
+    {
+      id: "e9",
+      title: "Family lunch",
+      date: d(5),
+      start: "12:30",
+      end: "14:00",
+      category: "personal",
+      note: "",
+    },
+    {
+      id: "e10",
+      title: "Weekly review",
+      date: d(6),
+      start: "18:00",
+      end: "18:45",
+      category: "personal",
+      note: "Plan next week",
+    },
   ];
   const tasks: Task[] = [
     { id: "t1", title: "Finish chemistry lab report", done: false, priority: "high", due: t(2) },
@@ -131,8 +213,18 @@ export function createSeed(today: Date): PlannerState {
     { id: "t6", title: "Outline essay argument", done: true, priority: "medium", due: t(4) },
   ];
   const notes: Note[] = [
-    { id: "n1", title: "Exam prep ideas", body: "• Flashcards for organic reactions\n• Past papers 2023–2024\n• Ask Sara about the study room booking", updatedAt: today.toISOString() },
-    { id: "n2", title: "Weekly reflection", body: "What went well: mornings were calm.\nWhat to change: start essays earlier.", updatedAt: subDays(today, 2).toISOString() },
+    {
+      id: "n1",
+      title: "Exam prep ideas",
+      body: "• Flashcards for organic reactions\n• Past papers 2023–2024\n• Ask Sara about the study room booking",
+      updatedAt: today.toISOString(),
+    },
+    {
+      id: "n2",
+      title: "Weekly reflection",
+      body: "What went well: mornings were calm.\nWhat to change: start essays earlier.",
+      updatedAt: subDays(today, 2).toISOString(),
+    },
   ];
   const past = (n: number[]) => n.map((o) => toISODate(subDays(today, o)));
   const habits: Habit[] = [
@@ -179,7 +271,9 @@ export type PlannerAction =
   | { type: "reset"; state: PlannerState };
 
 function upsert<T extends { id: string }>(list: T[], item: T): T[] {
-  return list.some((x) => x.id === item.id) ? list.map((x) => (x.id === item.id ? item : x)) : [...list, item];
+  return list.some((x) => x.id === item.id)
+    ? list.map((x) => (x.id === item.id ? item : x))
+    : [...list, item];
 }
 
 export function plannerReducer(state: PlannerState, action: PlannerAction): PlannerState {
@@ -191,7 +285,10 @@ export function plannerReducer(state: PlannerState, action: PlannerAction): Plan
     case "task/save":
       return { ...state, tasks: upsert(state.tasks, action.task) };
     case "task/toggle":
-      return { ...state, tasks: state.tasks.map((t) => (t.id === action.id ? { ...t, done: !t.done } : t)) };
+      return {
+        ...state,
+        tasks: state.tasks.map((t) => (t.id === action.id ? { ...t, done: !t.done } : t)),
+      };
     case "task/delete":
       return { ...state, tasks: state.tasks.filter((t) => t.id !== action.id) };
     case "note/save":
@@ -208,7 +305,12 @@ export function plannerReducer(state: PlannerState, action: PlannerAction): Plan
         habits: state.habits.map((h) =>
           h.id !== action.id
             ? h
-            : { ...h, log: h.log.includes(action.date) ? h.log.filter((x) => x !== action.date) : [...h.log, action.date] },
+            : {
+                ...h,
+                log: h.log.includes(action.date)
+                  ? h.log.filter((x) => x !== action.date)
+                  : [...h.log, action.date],
+              },
         ),
       };
     case "habit/delete":
@@ -216,7 +318,10 @@ export function plannerReducer(state: PlannerState, action: PlannerAction): Plan
     case "sticker/add":
       return { ...state, stickers: [...state.stickers, action.sticker] };
     case "sticker/update":
-      return { ...state, stickers: state.stickers.map((s) => (s.id === action.id ? { ...s, ...action.patch } : s)) };
+      return {
+        ...state,
+        stickers: state.stickers.map((s) => (s.id === action.id ? { ...s, ...action.patch } : s)),
+      };
     case "sticker/delete":
       return { ...state, stickers: state.stickers.filter((s) => s.id !== action.id) };
     case "sticker/clear":

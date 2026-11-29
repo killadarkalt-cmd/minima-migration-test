@@ -1,7 +1,13 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 
-import { AuthField, AuthShell, AuthStatus, isEmail, SubmitButton } from "@/components/auth/AuthShell";
+import {
+  AuthField,
+  AuthShell,
+  AuthStatus,
+  isEmail,
+  SubmitButton,
+} from "@/components/auth/AuthShell";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import type { DictKey } from "@/lib/dictionary";
@@ -80,15 +86,30 @@ function SignIn() {
       footer={
         <>
           {t("auth.noAccount")}{" "}
-          <Link to="/sign-up" className="font-medium text-primary underline-offset-4 hover:underline">
+          <Link
+            to="/sign-up"
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
             {t("auth.createOne")}
           </Link>
         </>
       }
     >
-      {search.redirect ? <AuthStatus tone="info" className="mb-6">{t("auth.signInToContinue")}</AuthStatus> : null}
+      {search.redirect ? (
+        <AuthStatus tone="info" className="mb-6">
+          {t("auth.signInToContinue")}
+        </AuthStatus>
+      ) : null}
       <form onSubmit={onSubmit} noValidate className="space-y-5">
-        <AuthField id="email" label={t("auth.email")} type="email" autoComplete="email" value={email} onChange={setEmail} error={errors.email} />
+        <AuthField
+          id="email"
+          label={t("auth.email")}
+          type="email"
+          autoComplete="email"
+          value={email}
+          onChange={setEmail}
+          error={errors.email}
+        />
         <AuthField
           id="password"
           label={t("auth.password")}
@@ -98,7 +119,10 @@ function SignIn() {
           onChange={setPassword}
           error={errors.password}
           extra={
-            <Link to="/reset-password" className="text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+            <Link
+              to="/reset-password"
+              className="text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+            >
               {t("auth.forgot")}
             </Link>
           }
@@ -115,7 +139,13 @@ function SignIn() {
               {resend === "sent" ? (
                 <p>{t("auth.resend.sent")}</p>
               ) : (
-                <Button type="button" size="sm" variant="outline" onClick={() => void resendConfirmation()} disabled={resend === "sending"}>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => void resendConfirmation()}
+                  disabled={resend === "sending"}
+                >
                   {t("auth.resend.button")}
                 </Button>
               )}

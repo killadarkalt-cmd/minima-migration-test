@@ -6,7 +6,10 @@ import { useI18n } from "@/lib/i18n";
 export function ClearBadge() {
   const { t } = useI18n();
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-[0.65rem] font-semibold text-primary-foreground" dir="ltr">
+    <span
+      className="inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-[0.65rem] font-semibold text-primary-foreground"
+      dir="ltr"
+    >
       <Lock className="size-3" aria-hidden="true" />
       {t("pers.locked")}
     </span>

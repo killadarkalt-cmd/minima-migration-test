@@ -2,7 +2,14 @@ import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -43,7 +50,10 @@ export function EntryDialog({ draft, onClose }: { draft: EntryDraft | null; onCl
     const err = validateEntry(form);
     setError(err);
     if (err) return;
-    dispatch({ type: "entry/save", entry: { ...form, title: form.title.trim(), id: form.id || newId("e") } });
+    dispatch({
+      type: "entry/save",
+      entry: { ...form, title: form.title.trim(), id: form.id || newId("e") },
+    });
     toast.success(t("entry.saved"));
     onClose();
   }
@@ -55,13 +65,16 @@ export function EntryDialog({ draft, onClose }: { draft: EntryDraft | null; onCl
     onClose();
   }
 
-  const set = <K extends keyof ScheduleEntry>(k: K, v: ScheduleEntry[K]) => setForm((f) => (f ? { ...f, [k]: v } : f));
+  const set = <K extends keyof ScheduleEntry>(k: K, v: ScheduleEntry[K]) =>
+    setForm((f) => (f ? { ...f, [k]: v } : f));
 
   return (
     <Dialog open={Boolean(draft)} onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="bg-paper sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="font-display text-2xl font-normal">{isEdit ? t("entry.edit") : t("entry.new")}</DialogTitle>
+          <DialogTitle className="font-display text-2xl font-normal">
+            {isEdit ? t("entry.edit") : t("entry.new")}
+          </DialogTitle>
           <DialogDescription className="sr-only">{t("planner.sub")}</DialogDescription>
         </DialogHeader>
         {form ? (
@@ -80,11 +93,22 @@ export function EntryDialog({ draft, onClose }: { draft: EntryDraft | null; onCl
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               <div className="col-span-2 space-y-2 sm:col-span-1">
                 <Label htmlFor="entry-date">{t("entry.date")}</Label>
-                <Input id="entry-date" type="date" value={form.date} onChange={(e) => set("date", e.target.value)} />
+                <Input
+                  id="entry-date"
+                  type="date"
+                  value={form.date}
+                  onChange={(e) => set("date", e.target.value)}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="entry-start">{t("entry.start")}</Label>
-                <Input id="entry-start" type="time" step={900} value={form.start} onChange={(e) => set("start", e.target.value)} />
+                <Input
+                  id="entry-start"
+                  type="time"
+                  step={900}
+                  value={form.start}
+                  onChange={(e) => set("start", e.target.value)}
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="entry-end">{t("entry.end")}</Label>
@@ -100,7 +124,11 @@ export function EntryDialog({ draft, onClose }: { draft: EntryDraft | null; onCl
             </div>
             <div className="space-y-2">
               <Label>{t("entry.category")}</Label>
-              <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t("entry.category")}>
+              <div
+                className="flex flex-wrap gap-2"
+                role="radiogroup"
+                aria-label={t("entry.category")}
+              >
                 {CATEGORIES.map((c) => (
                   <button
                     key={c.id}
@@ -111,7 +139,9 @@ export function EntryDialog({ draft, onClose }: { draft: EntryDraft | null; onCl
                     className={cn(
                       "rounded-full border px-3 py-1 text-xs transition-all",
                       c.className,
-                      form.category === c.id ? "border-foreground/60 shadow-paper" : "border-transparent opacity-70 hover:opacity-100",
+                      form.category === c.id
+                        ? "border-foreground/60 shadow-paper"
+                        : "border-transparent opacity-70 hover:opacity-100",
                     )}
                   >
                     {t(c.label)}
@@ -121,7 +151,13 @@ export function EntryDialog({ draft, onClose }: { draft: EntryDraft | null; onCl
             </div>
             <div className="space-y-2">
               <Label htmlFor="entry-note">{t("entry.note")}</Label>
-              <Textarea id="entry-note" rows={3} value={form.note} placeholder={t("entry.notePh")} onChange={(e) => set("note", e.target.value)} />
+              <Textarea
+                id="entry-note"
+                rows={3}
+                value={form.note}
+                placeholder={t("entry.notePh")}
+                onChange={(e) => set("note", e.target.value)}
+              />
             </div>
             {error ? (
               <p role="alert" className="text-sm text-destructive">
@@ -130,7 +166,12 @@ export function EntryDialog({ draft, onClose }: { draft: EntryDraft | null; onCl
             ) : null}
             <DialogFooter className="gap-2 sm:justify-between">
               {isEdit ? (
-                <Button type="button" variant="ghost" className="text-destructive hover:bg-destructive/10 hover:text-destructive" onClick={remove}>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                  onClick={remove}
+                >
                   {t("entry.delete")}
                 </Button>
               ) : (

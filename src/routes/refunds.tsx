@@ -7,9 +7,15 @@ export const Route = createFileRoute("/refunds")({
   head: () => ({
     meta: [
       { title: "Refund & Cancellation Policy — MINIMA" },
-      { name: "description", content: "How cancelling and refunds work for paid MINIMA CLEAR subscriptions." },
+      {
+        name: "description",
+        content: "How cancelling and refunds work for paid MINIMA CLEAR subscriptions.",
+      },
       { property: "og:title", content: "Refund & Cancellation Policy — MINIMA" },
-      { property: "og:description", content: "How cancelling and refunds work for paid MINIMA CLEAR subscriptions." },
+      {
+        property: "og:description",
+        content: "How cancelling and refunds work for paid MINIMA CLEAR subscriptions.",
+      },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary" },
     ],

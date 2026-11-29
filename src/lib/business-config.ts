@@ -36,7 +36,10 @@ export const BUSINESS: BusinessConfig = {
   supportPhone: "01515785364",
   supportPhones: ["01515785364", "01033925364"],
   social: [
-    { label: "Instagram", href: "https://www.instagram.com/minima_planner?bqrl=MTl3OThmeXo5M29yOQ==" },
+    {
+      label: "Instagram",
+      href: "https://www.instagram.com/minima_planner?bqrl=MTl3OThmeXo5M29yOQ==",
+    },
     { label: "TikTok", href: "https://www.tiktok.com/@minima_planner" },
   ],
   supportHours: null,
@@ -48,5 +51,10 @@ export const BUSINESS: BusinessConfig = {
 
 /** Live payment is only possible when Paymob approval AND credentials AND prices exist. */
 export function isPaymentLive(config: BusinessConfig, priceSet: boolean): boolean {
-  return config.paymob.merchantApproved && config.paymob.credentialsConfigured && priceSet && config.currency !== null;
+  return (
+    config.paymob.merchantApproved &&
+    config.paymob.credentialsConfigured &&
+    priceSet &&
+    config.currency !== null
+  );
 }

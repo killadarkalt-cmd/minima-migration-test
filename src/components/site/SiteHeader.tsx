@@ -31,7 +31,10 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
         <Logo />
-        <nav className="hidden items-center gap-7 text-sm text-muted-foreground md:flex" aria-label="Main">
+        <nav
+          className="hidden items-center gap-7 text-sm text-muted-foreground md:flex"
+          aria-label="Main"
+        >
           {links}
         </nav>
         <div className="hidden items-center gap-2 md:flex">
@@ -51,7 +54,10 @@ export function SiteHeader() {
                 <Menu />
               </Button>
             </SheetTrigger>
-            <SheetContent side={dir === "rtl" ? "left" : "right"} className="flex flex-col gap-8 bg-background">
+            <SheetContent
+              side={dir === "rtl" ? "left" : "right"}
+              className="flex flex-col gap-8 bg-background"
+            >
               <SheetTitle className="sr-only">{t("nav.menu")}</SheetTitle>
               <Logo />
               <nav className="flex flex-col gap-5 text-lg" aria-label="Main">

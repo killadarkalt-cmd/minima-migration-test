@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 
-import { createSeed, habitStreak, layoutDay, parseState, plannerReducer, serializeState, taskCompletion, validateEntry } from "@/lib/planner-logic";
+import {
+  createSeed,
+  habitStreak,
+  layoutDay,
+  parseState,
+  plannerReducer,
+  serializeState,
+  taskCompletion,
+  validateEntry,
+} from "@/lib/planner-logic";
 import { canUse, isGradientAvailable, isThemeAvailable } from "@/lib/plans";
 
 describe("plan tiers", () => {
@@ -22,13 +31,19 @@ describe("plan tiers", () => {
 
 describe("schedule entries", () => {
   it("rejects an entry that ends before it starts", () => {
-    expect(validateEntry({ title: "Lab", date: "2026-01-05", start: "10:00", end: "09:30" })).toBe("endBeforeStart");
+    expect(validateEntry({ title: "Lab", date: "2026-01-05", start: "10:00", end: "09:30" })).toBe(
+      "endBeforeStart",
+    );
   });
   it("requires a title", () => {
-    expect(validateEntry({ title: "  ", date: "2026-01-05", start: "09:00", end: "10:00" })).toBe("titleRequired");
+    expect(validateEntry({ title: "  ", date: "2026-01-05", start: "09:00", end: "10:00" })).toBe(
+      "titleRequired",
+    );
   });
   it("accepts a valid entry", () => {
-    expect(validateEntry({ title: "Lab", date: "2026-01-05", start: "09:00", end: "10:00" })).toBeNull();
+    expect(
+      validateEntry({ title: "Lab", date: "2026-01-05", start: "09:00", end: "10:00" }),
+    ).toBeNull();
   });
 });
 
@@ -42,7 +57,12 @@ describe("tasks and habits", () => {
 
   it("counts a streak of consecutive days", () => {
     const today = new Date(2026, 0, 10);
-    expect(habitStreak({ id: "h", name: "x", log: ["2026-01-10", "2026-01-09", "2026-01-08", "2026-01-06"] }, today)).toBe(3);
+    expect(
+      habitStreak(
+        { id: "h", name: "x", log: ["2026-01-10", "2026-01-09", "2026-01-08", "2026-01-06"] },
+        today,
+      ),
+    ).toBe(3);
   });
 });
 
@@ -51,7 +71,15 @@ describe("local persistence", () => {
     const seed = createSeed(new Date(2026, 0, 7));
     const withUpload = plannerReducer(seed, {
       type: "sticker/add",
-      sticker: { id: "u1", stickerId: "custom", x: 50, y: 50, scale: 1, rotation: 0, customSrc: "blob:abc" },
+      sticker: {
+        id: "u1",
+        stickerId: "custom",
+        x: 50,
+        y: 50,
+        scale: 1,
+        rotation: 0,
+        customSrc: "blob:abc",
+      },
     });
     const restored = parseState(serializeState(withUpload));
     expect(restored?.stickers.some((s) => s.id === "u1")).toBe(false);

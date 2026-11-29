@@ -5,6 +5,7 @@ Create a separate migration-test project named "MINIMA — Migration Test". This
 Build a polished, responsive bilingual (English/Arabic) student planner website for the MINIMA brand. Brand line: "PLAN BETTER. LIVE BETTER." Product family: MINIMA CLEAR. Visual direction: calm, minimal, premium, paper-inspired; warm cream backgrounds, deep forest green accents, restrained typography, subtle shadows, elegant spacing, refined micro-interactions and tasteful motion. Support proper RTL layout for Arabic, with a clear language toggle.
 
 Build a complete frontend prototype with these areas:
+
 1. Landing page: hero, product benefits, feature sections, plan comparison, FAQ, footer, strong responsive mobile layout.
 2. Authentication screens/UI: sign in, sign up, password reset. Do not invent real credentials or claim auth is connected until configured.
 3. Protected-feeling dashboard UI: overview, priorities, weekly schedule, notes, task completion, deadlines and habit tracking. Provide an obvious sidebar/navigation and working mobile menu.

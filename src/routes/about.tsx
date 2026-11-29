@@ -7,9 +7,17 @@ export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: "About MINIMA — Student Planner" },
-      { name: "description", content: "Who makes MINIMA, the calm bilingual digital planner for students, and what we offer." },
+      {
+        name: "description",
+        content:
+          "Who makes MINIMA, the calm bilingual digital planner for students, and what we offer.",
+      },
       { property: "og:title", content: "About MINIMA — Student Planner" },
-      { property: "og:description", content: "Who makes MINIMA, the calm bilingual digital planner for students, and what we offer." },
+      {
+        property: "og:description",
+        content:
+          "Who makes MINIMA, the calm bilingual digital planner for students, and what we offer.",
+      },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary" },
     ],

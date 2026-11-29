@@ -21,9 +21,16 @@ export const Route = createFileRoute("/app/personalize")({
   head: () => ({
     meta: [
       { title: "Personalize — MINIMA" },
-      { name: "description", content: "Choose solid colour themes, gradient presets, custom gradients, saved themes and layout options." },
+      {
+        name: "description",
+        content:
+          "Choose solid colour themes, gradient presets, custom gradients, saved themes and layout options.",
+      },
       { property: "og:title", content: "Personalize — MINIMA" },
-      { property: "og:description", content: "Themes, gradients and layout options for the MINIMA planner." },
+      {
+        property: "og:description",
+        content: "Themes, gradients and layout options for the MINIMA planner.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -95,7 +102,13 @@ function PersonalizePage() {
     set({
       savedThemes: [
         ...p.savedThemes,
-        { id: newId("st"), name: saveName.trim(), themeId: p.themeId, gradientId: p.gradientId, customGradient: p.customGradient },
+        {
+          id: newId("st"),
+          name: saveName.trim(),
+          themeId: p.themeId,
+          gradientId: p.gradientId,
+          customGradient: p.customGradient,
+        },
       ],
     });
     setSaveName("");
@@ -127,7 +140,12 @@ function PersonalizePage() {
 
         <Panel title={t("pers.gradients")}>
           <div className="grid grid-cols-3 gap-1 sm:grid-cols-6 lg:grid-cols-3 xl:grid-cols-6">
-            <Swatch label={t("pers.none")} selected={!p.gradientId && !p.customGradient} locked={false} onSelect={() => set({ gradientId: null, customGradient: null })}>
+            <Swatch
+              label={t("pers.none")}
+              selected={!p.gradientId && !p.customGradient}
+              locked={false}
+              onSelect={() => set({ gradientId: null, customGradient: null })}
+            >
               <span className="paper-grain absolute inset-0 bg-background" />
             </Swatch>
             {GRADIENTS.map((g) => (
@@ -155,13 +173,27 @@ function PersonalizePage() {
               <div className="flex flex-wrap items-end gap-4">
                 <div className="space-y-1.5">
                   <Label htmlFor="grad-from">{t("pers.from")}</Label>
-                  <input id="grad-from" type="color" value={from} onChange={(e) => setFrom(e.target.value)} className="block h-10 w-16 cursor-pointer rounded-md border border-input bg-card p-1" />
+                  <input
+                    id="grad-from"
+                    type="color"
+                    value={from}
+                    onChange={(e) => setFrom(e.target.value)}
+                    className="block h-10 w-16 cursor-pointer rounded-md border border-input bg-card p-1"
+                  />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="grad-to">{t("pers.to")}</Label>
-                  <input id="grad-to" type="color" value={to} onChange={(e) => setTo(e.target.value)} className="block h-10 w-16 cursor-pointer rounded-md border border-input bg-card p-1" />
+                  <input
+                    id="grad-to"
+                    type="color"
+                    value={to}
+                    onChange={(e) => setTo(e.target.value)}
+                    className="block h-10 w-16 cursor-pointer rounded-md border border-input bg-card p-1"
+                  />
                 </div>
-                <Button onClick={() => set({ customGradient: { from, to }, gradientId: null })}>{t("pers.apply")}</Button>
+                <Button onClick={() => set({ customGradient: { from, to }, gradientId: null })}>
+                  {t("pers.apply")}
+                </Button>
               </div>
             </div>
           ) : (
@@ -173,23 +205,41 @@ function PersonalizePage() {
           {savedOk ? (
             <div className="space-y-4">
               <form onSubmit={saveTheme} className="flex gap-2">
-                <Input value={saveName} onChange={(e) => setSaveName(e.target.value)} placeholder={t("pers.savePh")} aria-label={t("pers.savePh")} className="h-10 bg-paper" />
+                <Input
+                  value={saveName}
+                  onChange={(e) => setSaveName(e.target.value)}
+                  placeholder={t("pers.savePh")}
+                  aria-label={t("pers.savePh")}
+                  className="h-10 bg-paper"
+                />
                 <Button type="submit" className="h-10" disabled={!saveName.trim()}>
                   {t("pers.saveCurrent")}
                 </Button>
               </form>
               {p.savedThemes.length === 0 ? (
-                <p className="py-3 text-center text-sm text-muted-foreground">{t("pers.savedEmpty")}</p>
+                <p className="py-3 text-center text-sm text-muted-foreground">
+                  {t("pers.savedEmpty")}
+                </p>
               ) : (
                 <ul className="divide-y divide-border/70">
                   {p.savedThemes.map((s) => (
                     <li key={s.id} className="flex items-center gap-3 py-2.5">
-                      <span data-theme={s.themeId} className="size-6 shrink-0 rounded-full border border-border bg-primary" aria-hidden="true" />
+                      <span
+                        data-theme={s.themeId}
+                        className="size-6 shrink-0 rounded-full border border-border bg-primary"
+                        aria-hidden="true"
+                      />
                       <span className="flex-1 truncate text-sm">{s.name}</span>
                       <Button
                         variant="soft"
                         size="sm"
-                        onClick={() => set({ themeId: s.themeId, gradientId: s.gradientId, customGradient: s.customGradient })}
+                        onClick={() =>
+                          set({
+                            themeId: s.themeId,
+                            gradientId: s.gradientId,
+                            customGradient: s.customGradient,
+                          })
+                        }
                       >
                         {t("pers.apply.saved")}
                       </Button>
@@ -198,7 +248,12 @@ function PersonalizePage() {
                         size="icon"
                         className="size-8 hover:text-destructive"
                         aria-label={`${t("pers.deleteSaved")}: ${s.name}`}
-                        onClick={() => dispatch({ type: "personalize/set", patch: { savedThemes: p.savedThemes.filter((x) => x.id !== s.id) } })}
+                        onClick={() =>
+                          dispatch({
+                            type: "personalize/set",
+                            patch: { savedThemes: p.savedThemes.filter((x) => x.id !== s.id) },
+                          })
+                        }
                       >
                         <Trash2 />
                       </Button>
@@ -216,14 +271,20 @@ function PersonalizePage() {
           {layoutOk ? (
             <div className="flex flex-wrap gap-x-10 gap-y-4">
               <div className="flex items-center gap-3">
-                <Switch id="show-weekend" checked={p.layout.showWeekend} onCheckedChange={(v) => set({ layout: { ...p.layout, showWeekend: v } })} />
+                <Switch
+                  id="show-weekend"
+                  checked={p.layout.showWeekend}
+                  onCheckedChange={(v) => set({ layout: { ...p.layout, showWeekend: v } })}
+                />
                 <Label htmlFor="show-weekend">{t("pers.showWeekend")}</Label>
               </div>
               <div className="flex items-center gap-3">
                 <Switch
                   id="compact"
                   checked={p.layout.density === "compact"}
-                  onCheckedChange={(v) => set({ layout: { ...p.layout, density: v ? "compact" : "comfortable" } })}
+                  onCheckedChange={(v) =>
+                    set({ layout: { ...p.layout, density: v ? "compact" : "comfortable" } })
+                  }
                 />
                 <Label htmlFor="compact">{t("pers.compact")}</Label>
               </div>

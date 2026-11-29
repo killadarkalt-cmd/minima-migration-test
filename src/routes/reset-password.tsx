@@ -2,7 +2,13 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
-import { AuthField, AuthShell, AuthStatus, isEmail, SubmitButton } from "@/components/auth/AuthShell";
+import {
+  AuthField,
+  AuthShell,
+  AuthStatus,
+  isEmail,
+  SubmitButton,
+} from "@/components/auth/AuthShell";
 import { supabase } from "@/integrations/supabase/client";
 import type { DictKey } from "@/lib/dictionary";
 import { authErrorKey } from "@/lib/auth-errors";
@@ -12,7 +18,10 @@ export const Route = createFileRoute("/reset-password")({
   head: () => ({
     meta: [
       { title: "Reset password — MINIMA" },
-      { name: "description", content: "Get a link to reset your MINIMA password, or choose a new one." },
+      {
+        name: "description",
+        content: "Get a link to reset your MINIMA password, or choose a new one.",
+      },
       { property: "og:title", content: "Reset password — MINIMA" },
       { property: "og:description", content: "Reset your MINIMA planner password." },
       { property: "og:type", content: "website" },
@@ -95,7 +104,15 @@ function RequestForm({ onSent }: { onSent: () => void }) {
   return (
     <>
       <form onSubmit={onSubmit} noValidate className="space-y-5">
-        <AuthField id="email" label={t("auth.email")} type="email" autoComplete="email" value={email} onChange={setEmail} error={error} />
+        <AuthField
+          id="email"
+          label={t("auth.email")}
+          type="email"
+          autoComplete="email"
+          value={email}
+          onChange={setEmail}
+          error={error}
+        />
         <SubmitButton pending={pending} pendingLabel={t("auth.reset.pending")}>
           {t("auth.reset.submit")}
         </SubmitButton>
@@ -143,8 +160,24 @@ function UpdateForm({ onExpired }: { onExpired: () => void }) {
   return (
     <>
       <form onSubmit={onSubmit} noValidate className="space-y-5">
-        <AuthField id="new-password" label={t("auth.newPassword")} type="password" autoComplete="new-password" value={password} onChange={setPassword} error={errors.password} />
-        <AuthField id="confirm" label={t("auth.confirm")} type="password" autoComplete="new-password" value={confirm} onChange={setConfirm} error={errors.confirm} />
+        <AuthField
+          id="new-password"
+          label={t("auth.newPassword")}
+          type="password"
+          autoComplete="new-password"
+          value={password}
+          onChange={setPassword}
+          error={errors.password}
+        />
+        <AuthField
+          id="confirm"
+          label={t("auth.confirm")}
+          type="password"
+          autoComplete="new-password"
+          value={confirm}
+          onChange={setConfirm}
+          error={errors.confirm}
+        />
         <SubmitButton pending={pending} pendingLabel={t("auth.update.pending")}>
           {t("auth.update.submit")}
         </SubmitButton>

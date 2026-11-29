@@ -7,9 +7,17 @@ export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
       { title: "Privacy Policy — MINIMA" },
-      { name: "description", content: "How MINIMA handles your account, planner data, device storage and visitor analytics." },
+      {
+        name: "description",
+        content:
+          "How MINIMA handles your account, planner data, device storage and visitor analytics.",
+      },
       { property: "og:title", content: "Privacy Policy — MINIMA" },
-      { property: "og:description", content: "How MINIMA handles your account, planner data, device storage and visitor analytics." },
+      {
+        property: "og:description",
+        content:
+          "How MINIMA handles your account, planner data, device storage and visitor analytics.",
+      },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary" },
     ],

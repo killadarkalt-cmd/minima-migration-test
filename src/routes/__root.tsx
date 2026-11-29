@@ -84,7 +84,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "MINIMA — Student Planner" },
-      { name: "description", content: "MINIMA: a calm, paper-inspired bilingual student planner. Plan better. Live better." },
+      {
+        name: "description",
+        content:
+          "MINIMA: a calm, paper-inspired bilingual student planner. Plan better. Live better.",
+      },
       { name: "author", content: "MINIMA" },
       { property: "og:title", content: "MINIMA — Student Planner" },
       { property: "og:description", content: "A calm, paper-inspired bilingual student planner." },
@@ -131,11 +135,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthSessionProvider>
-      <LanguageProvider>
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
-        <Toaster position="bottom-center" />
-      </LanguageProvider>
+        <LanguageProvider>
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+          <Toaster position="bottom-center" />
+        </LanguageProvider>
       </AuthSessionProvider>
     </QueryClientProvider>
   );

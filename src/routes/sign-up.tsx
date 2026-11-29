@@ -1,7 +1,13 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 
-import { AuthField, AuthShell, AuthStatus, isEmail, SubmitButton } from "@/components/auth/AuthShell";
+import {
+  AuthField,
+  AuthShell,
+  AuthStatus,
+  isEmail,
+  SubmitButton,
+} from "@/components/auth/AuthShell";
 import { supabase } from "@/integrations/supabase/client";
 import type { DictKey } from "@/lib/dictionary";
 import { authErrorKey } from "@/lib/auth-errors";
@@ -11,7 +17,11 @@ export const Route = createFileRoute("/sign-up")({
   head: () => ({
     meta: [
       { title: "Create account — MINIMA" },
-      { name: "description", content: "Create a free MINIMA Starter account and keep your student planner private and saved." },
+      {
+        name: "description",
+        content:
+          "Create a free MINIMA Starter account and keep your student planner private and saved.",
+      },
       { property: "og:title", content: "Create account — MINIMA" },
       { property: "og:description", content: "Create your MINIMA student planner." },
       { property: "og:type", content: "website" },
@@ -72,7 +82,10 @@ function SignUp() {
       footer={
         <>
           {t("auth.haveAccount")}{" "}
-          <Link to="/sign-in" className="font-medium text-primary underline-offset-4 hover:underline">
+          <Link
+            to="/sign-in"
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
             {t("auth.signInLink")}
           </Link>
         </>
@@ -85,10 +98,41 @@ function SignUp() {
       ) : (
         <>
           <form onSubmit={onSubmit} noValidate className="space-y-5">
-            <AuthField id="name" label={t("auth.displayName")} autoComplete="nickname" value={form.name} onChange={set("name")} error={errors.name} />
-            <AuthField id="email" label={t("auth.email")} type="email" autoComplete="email" value={form.email} onChange={set("email")} error={errors.email} />
-            <AuthField id="password" label={t("auth.password")} type="password" autoComplete="new-password" value={form.password} onChange={set("password")} error={errors.password} />
-            <AuthField id="confirm" label={t("auth.confirm")} type="password" autoComplete="new-password" value={form.confirm} onChange={set("confirm")} error={errors.confirm} />
+            <AuthField
+              id="name"
+              label={t("auth.displayName")}
+              autoComplete="nickname"
+              value={form.name}
+              onChange={set("name")}
+              error={errors.name}
+            />
+            <AuthField
+              id="email"
+              label={t("auth.email")}
+              type="email"
+              autoComplete="email"
+              value={form.email}
+              onChange={set("email")}
+              error={errors.email}
+            />
+            <AuthField
+              id="password"
+              label={t("auth.password")}
+              type="password"
+              autoComplete="new-password"
+              value={form.password}
+              onChange={set("password")}
+              error={errors.password}
+            />
+            <AuthField
+              id="confirm"
+              label={t("auth.confirm")}
+              type="password"
+              autoComplete="new-password"
+              value={form.confirm}
+              onChange={set("confirm")}
+              error={errors.confirm}
+            />
             <SubmitButton pending={pending} pendingLabel={t("auth.signUp.pending")}>
               {t("auth.signUp.submit")}
             </SubmitButton>

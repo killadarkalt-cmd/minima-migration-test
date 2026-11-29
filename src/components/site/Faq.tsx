@@ -1,4 +1,9 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import type { DictKey } from "@/lib/dictionary";
 import { useI18n } from "@/lib/i18n";
 
@@ -16,8 +21,12 @@ export function Faq() {
     <Accordion type="single" collapsible className="card-paper divide-y divide-border px-6">
       {ITEMS.map(([q, a]) => (
         <AccordionItem key={q} value={q} className="border-0">
-          <AccordionTrigger className="py-5 text-start text-base font-medium hover:no-underline">{t(q)}</AccordionTrigger>
-          <AccordionContent className="pb-5 text-[0.95rem] leading-relaxed text-muted-foreground">{t(a)}</AccordionContent>
+          <AccordionTrigger className="py-5 text-start text-base font-medium hover:no-underline">
+            {t(q)}
+          </AccordionTrigger>
+          <AccordionContent className="pb-5 text-[0.95rem] leading-relaxed text-muted-foreground">
+            {t(a)}
+          </AccordionContent>
         </AccordionItem>
       ))}
     </Accordion>
